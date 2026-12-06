@@ -266,7 +266,7 @@ def pagina_sobre(lang):
     <p class="botones"><a class="pastilla clara" href="{e(c['mail'])}">{e(c['mail_t'])}</a></p>
   </aside>
 </article>
-{alta(lang, 'Cada domingo, una carta en tu correo. Gratis.' if lang == 'es' else 'Every Sunday, a letter in your inbox. Free.')}
+{alta(lang, 'Cada domingo, una carta en tu correo.' if lang == 'es' else 'Every Sunday, a letter in your inbox.')}
 </main>"""
     persona = dict(AUTOR, description=v['desc'], jobTitle=v['sub'],
                    image=SITIO + '/' + foto,
