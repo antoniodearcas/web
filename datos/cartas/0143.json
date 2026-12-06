@@ -1,6 +1,6 @@
 {
  "num": 143,
- "estado": "pendiente",
+ "estado": "publicada",
  "enviada": "2026-11-29",
  "es": {
   "titulo": "Pero no interfieras",
@@ -103,6 +103,5 @@
     "h": 904
    }
   ]
- },
- "aviso": 4
+ }
 }

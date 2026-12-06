@@ -1,7 +1,7 @@
 {
  "num": 140,
  "enviada": "2026-11-08",
- "estado": "pendiente",
+ "estado": "publicada",
  "es": {
   "titulo": "Todo al Blanco",
   "slug": "140-todo-al-blanco",
@@ -93,6 +93,5 @@
     "h": 904
    }
   ]
- },
- "aviso": 1
+ }
 }

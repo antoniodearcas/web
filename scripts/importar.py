@@ -153,7 +153,7 @@ def nuevas(args):
         if d and lang in d:
             continue
         nueva = d is None
-        d = d or {'num': num, 'estado': 'pendiente'}
+        d = d or {'num': num, 'estado': 'publicada'}  # se publica en cuanto sale (dic 2026)
         d.setdefault('enviada', fecha)
         d[lang] = preparar(c, plantilla)
         guardar(d)

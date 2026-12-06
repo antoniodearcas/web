@@ -1,6 +1,6 @@
 {
  "num": 142,
- "estado": "pendiente",
+ "estado": "publicada",
  "enviada": "2026-11-22",
  "en": {
   "titulo": "Still Here",
@@ -93,6 +93,5 @@
     "h": 928
    }
   ]
- },
- "aviso": 3
+ }
 }
