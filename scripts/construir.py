@@ -10,7 +10,7 @@ from email.utils import format_datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from esferas import RAIZ, cargar_todas
 
-V = '5'  # versión de css/js
+V = '6'  # versión de css/js
 SITIO = 'https://antoniodearcas.com'
 AUTOR = {'@type': 'Person', '@id': SITIO + '/#antonio', 'name': 'Antonio de Arcas', 'url': SITIO + '/',
          'sameAs': ['https://instagram.com/adearcas', 'https://www.youtube.com/@adearcas']}
@@ -26,10 +26,10 @@ T = {
         'titulo_indice': 'Archivo de cartas', 'desc_indice': 'Todas las cartas de Esferas, la carta que escribo cada domingo.',
         'intro_indice': 'Una carta cada domingo, escrita desde la brecha en nuestra alma que parece separarnos del amor de Dios. Aquí puedes leer las que ya han salido.',
         'recibir': 'Recibe la próxima por email',
-        'volver': 'Todas las cartas', 'anterior': 'Anterior', 'siguiente': 'Siguiente',
+        'volver': 'Todas las cartas', 'archivo': 'Ver el archivo completo de cartas', 'anterior': 'Anterior', 'siguiente': 'Siguiente',
         'nav': [('/', 'Esferas'), ('/ofertas/', 'Ofertas'), ('/musica/', 'Música'), ('/sobre/', 'Sobre mí')],
         'alta_t': 'Recibe la próxima carta',
-        'alta_p': 'Cada domingo, una carta como esta en tu correo. Gratis.',
+        'alta_p': 'Cada domingo, una carta como esta en tu correo.',
         'email': 'Email', 'acepto': 'Acepto la <a href="/privacidad/">política de privacidad</a>', 'boton': 'Me uno',
         'idioma': 'Español', 'privacidad': 'Privacidad',
         'm_email': 'Escribe un email válido.', 'm_priv': 'Para unirte, acepta la política de privacidad.',
@@ -43,10 +43,10 @@ T = {
         'titulo_indice': 'Letter archive', 'desc_indice': 'Every letter of Esferas, the letter I write each Sunday.',
         'intro_indice': 'A letter every Sunday, written from the gap in our soul that seems to separate us from the love of God. Here are the ones already sent.',
         'recibir': 'Get the next one by email',
-        'volver': 'All letters', 'anterior': 'Previous', 'siguiente': 'Next',
+        'volver': 'All letters', 'archivo': 'See the full letter archive', 'anterior': 'Previous', 'siguiente': 'Next',
         'nav': [('/', 'Esferas'), ('/ofertas/', 'Offers'), ('/musica/', 'Music'), ('/en/about/', 'About')],
         'alta_t': 'Receive the next letter',
-        'alta_p': 'Every Sunday, a letter like this one in your inbox. Free.',
+        'alta_p': 'Every Sunday, a letter like this one in your inbox.',
         'email': 'Email', 'acepto': 'I accept the <a href="/privacidad/">privacy policy</a>', 'boton': 'Join',
         'idioma': 'English', 'privacidad': 'Privacy',
         'm_email': 'Please enter a valid email.', 'm_priv': 'To join, please accept the privacy policy.',
@@ -446,6 +446,7 @@ def construir(hoy, todas):
 </article>
 {alta(lang)}
 <nav class="vecinas" aria-label="{t['nombre']}">{vecina(ant, '← ' + t['anterior'], 'ant')}{vecina(sig, t['siguiente'] + ' →', 'sig')}</nav>
+<p class="archivo"><a href="{t['base']}">{t['archivo']}</a></p>
 </main>'''
             desc = descripcion(v, t['desc_indice'])
             ld = datos_carta(c, v, lang, url, desc, (SITIO + otra_url) if par else None)
