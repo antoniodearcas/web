@@ -309,3 +309,10 @@ header .marca{display:block}
 .pag-acomp .fila.t3{background:var(--b4)}
 .pag-acomp .pie{margin-top:0;padding:16px 36px 24px;border-top:0;background:var(--b1);border-radius:18px}
 @media (max-width:900px){.pag-acomp .fila{margin-bottom:10px;padding:28px 18px}.pag-acomp .video-h{margin-bottom:10px}.pag-acomp .pie{padding:16px 18px 22px}}
+
+/* Selector de idioma ES · EN (también en cartas.css) */
+.idiomas{display:inline-flex;align-items:center;gap:6px;margin-left:10px;font-size:13.5px;letter-spacing:.08em}
+.idiomas a{color:var(--muted)!important}
+.idiomas a[aria-current]{color:var(--navy)!important}
+.idiomas span{color:var(--line)}
+@media (max-width:900px){.menu .idiomas{display:flex;justify-content:flex-end;margin:0;padding:14px 10px 12px;border-top:1px solid var(--line);font-size:15px}.menu .idiomas a{width:auto;padding:0;border:0}}

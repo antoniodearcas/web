@@ -2,6 +2,19 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>
+// Idioma: la primera vez abre la portada en el idioma del navegador; si la persona elige ES o EN, se respeta siempre.
+(function(){try{
+  var q=location.search, ls=window.localStorage;
+  if(/[?&]lang=es\b/.test(q)){try{ls.setItem('idioma','es');}catch(e){}return;}
+  var p=null;try{p=ls.getItem('idioma');}catch(e){}
+  if(p==='es')return;
+  if(p==='en'){location.replace('/en/');return;}
+  if(/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram/i.test(navigator.userAgent))return;
+  var l=(navigator.languages&&navigator.languages[0])||navigator.language||'es';
+  if(!/^(es|ca|gl|eu)(-|$)/i.test(l))location.replace('/en/');
+}catch(e){}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Antonio de Arcas · Músico, escritor y contemplativo</title>
 <meta name="description" content="Esferas: escribo en busca del camino de vuelta a casa. Una carta cada domingo.">
@@ -12,17 +25,21 @@
 <meta property="og:image" content="https://antoniodearcas.com/assets/compartir.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://antoniodearcas.com/">
+<link rel="alternate" hreflang="es" href="https://antoniodearcas.com/">
+<link rel="alternate" hreflang="en" href="https://antoniodearcas.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://antoniodearcas.com/">
 <meta property="og:site_name" content="Antonio de Arcas">
 <meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
 <link rel="alternate" type="application/rss+xml" title="Esferas · Cartas de Antonio de Arcas" href="/cartas/feed.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://antoniodearcas.com/#web", "url": "https://antoniodearcas.com/", "name": "Antonio de Arcas", "inLanguage": ["es", "en"], "publisher": {"@id": "https://antoniodearcas.com/#antonio"}}, {"@type": "Person", "@id": "https://antoniodearcas.com/#antonio", "name": "Antonio de Arcas", "url": "https://antoniodearcas.com/", "description": "Músico, escritor y contemplativo. Escribe Esferas, una carta cada domingo.", "sameAs": ["https://instagram.com/adearcas", "https://www.youtube.com/@adearcas"]}, {"@type": "Blog", "@id": "https://antoniodearcas.com/cartas/#esferas", "name": "Esferas", "url": "https://antoniodearcas.com/cartas/", "author": {"@id": "https://antoniodearcas.com/#antonio"}}]}</script>
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://use.typekit.net/jjg8lnx.css">
-<link rel="stylesheet" href="assets/estilo.css?v=24">
+<link rel="stylesheet" href="assets/estilo.css?v=25">
 </head>
 <body class="tarjetas con-header">
-<header><a href="./" aria-label="Antonio de Arcas, inicio"><img class="logo" src="assets/logo.png" alt=""><img class="marca" src="assets/marca.png" alt="Antonio de Arcas"></a><button class="abrir" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button><nav class="menu" id="menu" aria-label="Secciones"><a href="./" aria-current="page">Esferas</a> <a href="ofertas/">Ofertas</a> <a href="musica/">Música</a> <a href="sobre/">Sobre mí</a></nav></header>
+<header><a href="./" aria-label="Antonio de Arcas, inicio"><img class="logo" src="assets/logo.png" alt=""><img class="marca" src="assets/marca.png" alt="Antonio de Arcas"></a><button class="abrir" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button><nav class="menu" id="menu" aria-label="Secciones"><a href="./" aria-current="page">Esferas</a> <a href="ofertas/">Ofertas</a> <a href="musica/">Música</a> <a href="sobre/">Sobre mí</a><span class="idiomas"><a href="/?lang=es" lang="es" hreflang="es" aria-current="true" data-idioma="es">ES</a><span aria-hidden="true">·</span><a href="/en/" lang="en" hreflang="en" data-idioma="en">EN</a></span></nav></header>
 <div class="lienzo">
   <aside class="carta retrato">
     <div class="arriba">
@@ -74,5 +91,6 @@
 })();
 </script>
 <script>(function(){var h=document.querySelector("header"),b=h&&h.querySelector(".abrir");if(!b)return;b.addEventListener("click",function(){var o=h.classList.toggle("abierto");b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Cerrar menú":"Abrir menú");});})();</script>
+<script>document.querySelectorAll("[data-idioma]").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("idioma",a.getAttribute("data-idioma"));}catch(e){}});});</script>
 </body>
 </html>

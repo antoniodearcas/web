@@ -15,7 +15,7 @@ SITIO = 'https://antoniodearcas.com'
 AUTOR = {'@type': 'Person', '@id': SITIO + '/#antonio', 'name': 'Antonio de Arcas', 'url': SITIO + '/',
          'sameAs': ['https://instagram.com/adearcas', 'https://www.youtube.com/@adearcas']}
 # Páginas fijas que entran en el sitemap (las de redirección llevan noindex y no van)
-FIJAS = ['/', '/sobre/', '/en/about/', '/ofertas/', '/acompanamiento/', '/musica/', '/conciertos/', '/privacidad/']
+FIJAS = ['/', '/en/', '/sobre/', '/en/about/', '/ofertas/', '/acompanamiento/', '/musica/', '/conciertos/', '/privacidad/']
 HOOK = 'https://hook.us2.make.com/xwe37csw8iec3acyn64el68eee1eo6qp'
 MESES = {'es': 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(),
          'en': 'January February March April May June July August September October November December'.split()}
@@ -44,7 +44,7 @@ T = {
         'intro_indice': 'A letter every Sunday, written from the gap in our soul that seems to separate us from the love of God. Here are the ones already sent.',
         'recibir': 'Get the next one by email',
         'volver': 'All letters', 'archivo': 'See the full letter archive', 'anterior': 'Previous', 'siguiente': 'Next',
-        'nav': [('/', 'Esferas'), ('/ofertas/', 'Offers'), ('/musica/', 'Music'), ('/en/about/', 'About')],
+        'nav': [('/en/', 'Esferas'), ('/ofertas/', 'Offers'), ('/musica/', 'Music'), ('/en/about/', 'About')],
         'alta_t': 'Receive the next letter',
         'alta_p': 'Every Sunday, a letter like this one in your inbox.',
         'email': 'Email', 'acepto': 'I accept the <a href="/privacidad/">privacy policy</a>', 'boton': 'Join',
