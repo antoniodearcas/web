@@ -17,13 +17,9 @@ body{font-family:Georgia,serif;text-align:center;padding:4em 1.2em;color:#333;li
 <p><a class="boton" id="app" href="#">Abrir WhatsApp</a></p>
 <p><a class="web" id="web" href="#">¿No tienes la aplicación? Escríbeme desde WhatsApp Web</a></p>
 <script>
-// Hasta el 6 de enero de 2027 (hora de Madrid), mensaje de Adviento; desde el 7, mensaje general.
 (function () {
   var tel = "34619344973";
-  var hoy;
-  try { hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date()); }
-  catch (e) { hoy = new Date().toISOString().slice(0, 10); }
-  var texto = hoy < "2027-01-07" ? "Hola%20Antonio%2C%20vengo%20de%20YouTube%20y%20me%20gustar%C3%ADa%20vivir%20el%20Adviento%20en%20Entre%20el%20Cielo%20y%20la%20Tierra" : "Hola%20Antonio%2C%20vengo%20de%20YouTube%20y%20me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20la%20comunidad%20Entre%20el%20Cielo%20y%20la%20Tierra";
+  var texto = encodeURIComponent("Hola Antonio, soy [tu nombre]. Vengo de YouTube y me gustaría unirme a la comunidad Entre el Cielo y la Tierra.");
 
   var app = "whatsapp://send?phone=" + tel + "&text=" + texto;   // abre la aplicación directamente
   var waMe = "https://wa.me/" + tel + "?text=" + texto;           // respaldo si no hay aplicación
