@@ -45,8 +45,8 @@ body.cartas>footer.pie a{color:var(--muted)}
 .volver{display:inline-block;font-size:15px;letter-spacing:.04em;color:var(--soft);text-decoration:none;margin:8px 0 34px}
 .volver:hover{text-decoration:underline}
 .carta-pag .meta{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.carta-pag h1{font-weight:400;font-style:italic;font-size:50px;line-height:1.1;margin-top:10px;text-wrap:balance;width:fit-content}
-.carta-pag .subtitulo{margin-top:14px;font-size:21px;line-height:1.45;font-style:italic;color:var(--soft);text-wrap:pretty}
+.carta-pag h1{font-weight:400;font-style:italic;font-size:50px;line-height:1.1;margin-top:10px;text-wrap:wrap;width:fit-content}
+.carta-pag .subtitulo{margin-top:14px;font-size:21px;line-height:1.45;font-style:italic;color:var(--soft);text-wrap:wrap}
 .carta-pag .arriba{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin:8px 0 34px}
 .carta-pag .arriba .volver{margin:0}
 .carta-pag .otra-lengua{font-size:15px;letter-spacing:.04em;color:var(--soft);text-decoration:underline;text-underline-offset:3px;margin-left:auto}
