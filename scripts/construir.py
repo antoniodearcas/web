@@ -10,7 +10,7 @@ from email.utils import format_datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from esferas import RAIZ, cargar_todas
 
-V = '7'  # versión de css/js
+V = '8'  # versión de css/js
 SITIO = 'https://antoniodearcas.com'
 AUTOR = {'@type': 'Person', '@id': SITIO + '/#antonio', 'name': 'Antonio de Arcas', 'url': SITIO + '/',
          'sameAs': ['https://instagram.com/adearcas', 'https://www.youtube.com/@adearcas']}
@@ -430,7 +430,7 @@ def construir(hoy, todas):
             portada = f'<figure class="lamina">{img(p["ruta"], p["w"], p["h"], v["titulo"], vt="c%d" % c["num"], lazy=False)}</figure>' if p else ''
             sub = f'<p class="subtitulo">{e(v["subtitulo"])}</p>' if v.get('subtitulo') else ''
             # enlace visible a la traducción, antes de empezar la carta
-            otra = (f'<p class="otra-lengua"><a href="{otra_url}" lang="{otro}" hreflang="{otro}">{t["leer_otra"]} →</a></p>'
+            otra = (f'<a class="otra-lengua" href="{otra_url}" lang="{otro}" hreflang="{otro}">{t["leer_otra"]} →</a>'
                     if par else '')
 
             def vecina(x, rot, cls):
@@ -440,11 +440,10 @@ def construir(hoy, todas):
                 return f'<a class="{cls}" href="{t["base"]}{vv["slug"]}/"><span class="rot">{rot}</span><span class="tit">{e(titulo_num(x, vv))}</span></a>'
             cuerpo = f'''<main class="carta-pag">
 <article>
-  <a class="volver" href="{t['base']}">← {t['volver']}</a>
+  <div class="arriba"><a class="volver" href="{t['base']}">← {t['volver']}</a>{otra}</div>
   {meta}
   <h1 style="view-transition-name:t{c['num']}">{e(titulo_num(c, v))}</h1>
   {sub}
-  {otra}
   {portada}
   <div class="cuerpo">
 {chr(10).join(bloque_html(b) for b in bloques)}
