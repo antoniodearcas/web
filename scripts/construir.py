@@ -10,7 +10,7 @@ from email.utils import format_datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from esferas import RAIZ, cargar_todas
 
-V = '6'  # versión de css/js
+V = '7'  # versión de css/js
 SITIO = 'https://antoniodearcas.com'
 AUTOR = {'@type': 'Person', '@id': SITIO + '/#antonio', 'name': 'Antonio de Arcas', 'url': SITIO + '/',
          'sameAs': ['https://instagram.com/adearcas', 'https://www.youtube.com/@adearcas']}
@@ -36,6 +36,7 @@ T = {
         'm_env': 'Enviando...', 'm_ok': 'Gracias por unirte. Pronto te llegará mi carta de bienvenida.',
         'm_err': 'No se ha podido enviar. Inténtalo de nuevo en un momento.',
         'serie': 'Carta de Esferas por Antonio de Arcas', 'feed': 'Esferas · Cartas de Antonio de Arcas',
+        'leer_otra': 'Read it in English',
         'menu_a': 'Abrir menú', 'menu_c': 'Cerrar menú', 'inicio': 'Antonio de Arcas, inicio', 'secciones': 'Secciones',
     },
     'en': {
@@ -53,6 +54,7 @@ T = {
         'm_env': 'Sending...', 'm_ok': 'Thank you for joining. My welcome letter is on its way.',
         'm_err': 'It could not be sent. Please try again in a moment.',
         'serie': 'An Esferas letter by Antonio de Arcas', 'feed': 'Esferas · Letters by Antonio de Arcas',
+        'leer_otra': 'Puedes leerlo en castellano',
         'menu_a': 'Open menu', 'menu_c': 'Close menu', 'inicio': 'Antonio de Arcas, home', 'secciones': 'Sections',
     },
 }
@@ -427,6 +429,9 @@ def construir(hoy, todas):
             meta = f'<p class="meta"><time datetime="{c["enviada"]}">{fecha(c["enviada"], lang)}</time></p>' if c.get('enviada') else ''
             portada = f'<figure class="lamina">{img(p["ruta"], p["w"], p["h"], v["titulo"], vt="c%d" % c["num"], lazy=False)}</figure>' if p else ''
             sub = f'<p class="subtitulo">{e(v["subtitulo"])}</p>' if v.get('subtitulo') else ''
+            # enlace visible a la traducción, antes de empezar la carta
+            otra = (f'<p class="otra-lengua"><a href="{otra_url}" lang="{otro}" hreflang="{otro}">{t["leer_otra"]} →</a></p>'
+                    if par else '')
 
             def vecina(x, rot, cls):
                 if not x:
@@ -439,6 +444,7 @@ def construir(hoy, todas):
   {meta}
   <h1 style="view-transition-name:t{c['num']}">{e(titulo_num(c, v))}</h1>
   {sub}
+  {otra}
   {portada}
   <div class="cuerpo">
 {chr(10).join(bloque_html(b) for b in bloques)}
