@@ -15,7 +15,8 @@ SITIO = 'https://antoniodearcas.com'
 AUTOR = {'@type': 'Person', '@id': SITIO + '/#antonio', 'name': 'Antonio de Arcas', 'url': SITIO + '/',
          'sameAs': ['https://instagram.com/adearcas', 'https://www.youtube.com/@adearcas']}
 # Páginas fijas que entran en el sitemap (las de redirección llevan noindex y no van)
-FIJAS = ['/', '/en/', '/sobre/', '/en/about/', '/ofertas/', '/acompanamiento/', '/musica/', '/conciertos/', '/privacidad/']
+FIJAS = ['/', '/en/', '/sobre/', '/en/about/', '/ofertas/', '/acompanamiento/', '/musica/', '/conciertos/', '/privacidad/',
+         '/en/offers/', '/en/accompaniment/', '/en/music/', '/en/concerts/', '/en/privacy/']
 HOOK = 'https://hook.us2.make.com/xwe37csw8iec3acyn64el68eee1eo6qp'
 MESES = {'es': 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(),
          'en': 'January February March April May June July August September October November December'.split()}
@@ -31,7 +32,7 @@ T = {
         'alta_t': 'Recibe la próxima carta',
         'alta_p': 'Cada domingo, una carta como esta en tu correo.',
         'email': 'Email', 'acepto': 'Acepto la <a href="/privacidad/">política de privacidad</a>', 'boton': 'Me uno',
-        'idioma': 'Español', 'privacidad': 'Privacidad',
+        'idioma': 'Español', 'privacidad': 'Privacidad', 'url_inicio': '/', 'url_priv': '/privacidad/',
         'm_email': 'Escribe un email válido.', 'm_priv': 'Para unirte, acepta la política de privacidad.',
         'm_env': 'Enviando...', 'm_ok': 'Gracias por unirte. Pronto te llegará mi carta de bienvenida.',
         'm_err': 'No se ha podido enviar. Inténtalo de nuevo en un momento.',
@@ -45,11 +46,11 @@ T = {
         'intro_indice': 'A letter every Sunday, written from the gap in our soul that seems to separate us from the love of God. Here are the ones already sent.',
         'recibir': 'Get the next one by email',
         'volver': 'All letters', 'archivo': 'See the full letter archive', 'anterior': 'Previous', 'siguiente': 'Next',
-        'nav': [('/', 'Esferas'), ('/ofertas/', 'Offers'), ('/musica/', 'Music'), ('/en/about/', 'About')],
+        'nav': [('/en/', 'Esferas'), ('/en/offers/', 'Offers'), ('/en/music/', 'Music'), ('/en/about/', 'About')],
         'alta_t': 'Receive the next letter',
         'alta_p': 'Every Sunday, a letter like this one in your inbox.',
-        'email': 'Email', 'acepto': 'I accept the <a href="/privacidad/">privacy policy</a>', 'boton': 'Join',
-        'idioma': 'English', 'privacidad': 'Privacy',
+        'email': 'Email', 'acepto': 'I accept the <a href="/en/privacy/">privacy policy</a>', 'boton': 'Join',
+        'idioma': 'English', 'privacidad': 'Privacy', 'url_inicio': '/en/', 'url_priv': '/en/privacy/',
         'm_email': 'Please enter a valid email.', 'm_priv': 'To join, please accept the privacy policy.',
         'm_env': 'Sending...', 'm_ok': 'Thank you for joining. My welcome letter is on its way.',
         'm_err': 'It could not be sent. Please try again in a moment.',
@@ -234,7 +235,7 @@ def pagina_404():
   <p class="subtitulo">Quizá cambió de sitio, o quizá nunca estuvo aquí.</p>
   <div class="cuerpo">
 <p>Puedes volver al <a href="/">inicio</a> o leer <a href="/cartas/">todas las cartas de Esferas</a>.</p>
-<p lang="en"><em>This page doesn't exist. Go back <a href="/">home</a> or read <a href="/en/letters/">all the Esferas letters</a>.</em></p>
+<p lang="en"><em>This page doesn't exist. Go back <a href="/en/">home</a> or read <a href="/en/letters/">all the Esferas letters</a>.</em></p>
   </div>
 </article>
 </main>"""
@@ -333,9 +334,9 @@ def pagina(lang, titulo, desc, cuerpo, actual, otra_url, clase='', imagen=None, 
 <link rel="stylesheet" href="/assets/cartas.css?v={V}">
 </head>
 <body class="cartas {clase}">
-<header><a href="/" aria-label="{t['inicio']}"><img class="logo" src="/assets/logo.png" alt=""><img class="marca" src="/assets/marca.png" alt="Antonio de Arcas"></a><button class="abrir" type="button" aria-label="{t['menu_a']}" data-cerrar="{t['menu_c']}" aria-expanded="false" aria-controls="menu"><span></span><span></span></button><nav class="menu" id="menu" aria-label="{t['secciones']}">{nav}{idiomas}</nav></header>
+<header><a href="{t['url_inicio']}" aria-label="{t['inicio']}"><img class="logo" src="/assets/logo.png" alt=""><img class="marca" src="/assets/marca.png" alt="Antonio de Arcas"></a><button class="abrir" type="button" aria-label="{t['menu_a']}" data-cerrar="{t['menu_c']}" aria-expanded="false" aria-controls="menu"><span></span><span></span></button><nav class="menu" id="menu" aria-label="{t['secciones']}">{nav}{idiomas}</nav></header>
 {cuerpo}
-<footer class="pie"><span class="texto">© {datetime.date.today().year} Antonio de Arcas<span>·</span><a href="/privacidad/">{t['privacidad']}</a></span>{REDES}</footer>
+<footer class="pie"><span class="texto">© {datetime.date.today().year} Antonio de Arcas<span>·</span><a href="{t['url_priv']}">{t['privacidad']}</a></span>{REDES}</footer>
 <script src="/assets/cartas.js?v={V}" defer></script>
 </body>
 </html>
