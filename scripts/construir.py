@@ -15,7 +15,7 @@ SITIO = 'https://antoniodearcas.com'
 AUTOR = {'@type': 'Person', '@id': SITIO + '/#antonio', 'name': 'Antonio de Arcas', 'url': SITIO + '/',
          'sameAs': ['https://instagram.com/adearcas', 'https://www.youtube.com/@adearcas']}
 # Páginas fijas que entran en el sitemap (las de redirección llevan noindex y no van)
-FIJAS = ['/', '/sobre/', '/en/about/', '/ofertas/', '/acompanamiento/', '/musica/', '/conciertos/', '/privacidad/']
+FIJAS = ['/', '/en/', '/sobre/', '/en/about/', '/ofertas/', '/acompanamiento/', '/musica/', '/conciertos/', '/privacidad/']
 HOOK = 'https://hook.us2.make.com/xwe37csw8iec3acyn64el68eee1eo6qp'
 MESES = {'es': 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(),
          'en': 'January February March April May June July August September October November December'.split()}
