@@ -3,6 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Idioma según el dispositivo: solo al llegar desde fuera de la web (dentro manda ES · EN).
+   Castellano y otras lenguas de España en español; cualquier otro idioma, en inglés. */
+(function(){
+  try{ if(document.referrer && new URL(document.referrer).host===location.host) return; }catch(_){}
+  var n=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{};
+  if(n.type==="reload"||n.type==="back_forward") return;
+  var es=/^(es|ca|gl|eu)\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||"");
+  if(es!==true) location.replace("/en/session/"+location.search+location.hash);
+})();
+</script>
 <title>Sesión de acompañamiento · Antonio de Arcas</title>
 <meta name="description" content="Reserva tu sesión de acompañamiento con Antonio de Arcas: una hora por videollamada.">
 <meta name="robots" content="noindex">

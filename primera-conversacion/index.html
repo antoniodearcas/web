@@ -3,6 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Idioma según el dispositivo: solo al llegar desde fuera de la web (dentro manda ES · EN).
+   Castellano y otras lenguas de España en español; cualquier otro idioma, en inglés. */
+(function(){
+  try{ if(document.referrer && new URL(document.referrer).host===location.host) return; }catch(_){}
+  var n=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{};
+  if(n.type==="reload"||n.type==="back_forward") return;
+  var es=/^(es|ca|gl|eu)\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||"");
+  if(es!==true) location.replace("/en/first-conversation/"+location.search+location.hash);
+})();
+</script>
 <title>Primera conversación · Antonio de Arcas</title>
 <meta name="description" content="Reserva una primera conversación gratuita con Antonio de Arcas: nos conocemos y vemos juntos si el acompañamiento es tu camino.">
 <meta name="robots" content="noindex">
