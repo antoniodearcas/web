@@ -10,7 +10,9 @@
   try{ if(document.referrer && new URL(document.referrer).host===location.host) return; }catch(_){}
   var n=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{};
   if(n.type==="reload"||n.type==="back_forward") return;
-  var es=/^(es|ca|gl|eu)\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||"");
+  var r=/^(es|ca|gl|eu)\b/i, idioma=(navigator.languages&&navigator.languages[0])||navigator.language||"", menus=idioma;
+  try{ menus=Intl.DateTimeFormat().resolvedOptions().locale; }catch(_){}
+  var es=r.test(idioma)&&r.test(menus); // si el navegador tiene los menús en otro idioma, inglés
   if(es!==false) location.replace("/primera-conversacion/"+location.search+location.hash);
 })();
 </script>
