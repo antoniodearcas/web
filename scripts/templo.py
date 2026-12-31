@@ -16,9 +16,9 @@ T = {
  'es': dict(
   url='/templo/', otra='/en/temple/', modelo='sobre/index.html', locale='es_ES', idioma='Español',
   titulo='Enseña a tu IA a ayudarte a construir tu templo', sub='Una guía para tu IA',
-  desc='Una guía gratuita para dársela a tu IA: que te muestre el bien que crece en ti, te diga cuándo dejarlo y te traiga de vuelta a las personas que quieres.',
+  desc='Una guía gratuita para dársela a tu IA: que te muestre el bien que crece en ti y te traiga de vuelta a las personas que quieres.',
   intro=['Un templo es una estructura de este mundo orientada por entero hacia Dios, y tu vida también puede ser un templo. La IA puede liberar tu atención y tu tiempo, pero somos nosotros quienes tenemos que escoger conscientemente a qué se los damos.',
-         'Esta guía es para tu IA, para que te ayude a hacerlo. Te mostrará el bien que ya está creciendo en ti, te dirá cuándo sería bueno dejarlo por hoy, y te traerá de vuelta a las personas y a las cosas que quieres.'],
+         'Esta guía es para tu IA, para que te ayude a hacerlo. Te mostrará el bien que ya está creciendo en ti, y te traerá de vuelta a las personas y a las cosas que quieres.'],
   alta_t='Abre la guía', alta_p='Déjame tu email y la guía se abre aquí mismo. Te unes también a Esferas, la carta que escribo cada domingo. Puedes irte cuando quieras.',
   boton='Abrir la guía', acepto='Acepto la <a href="/privacidad/">política de privacidad</a> y recibir Esferas',
   m=('Escribe un email válido.', 'Para abrirla, acepta la política de privacidad.', 'Enviando...', 'No se ha podido enviar. Inténtalo de nuevo en un momento.'),
@@ -33,9 +33,9 @@ T = {
  'en': dict(
   url='/en/temple/', otra='/templo/', modelo='en/about/index.html', locale='en_US', idioma='English',
   titulo='Teach your AI to help you build your temple', sub='A guide for your AI',
-  desc='A free guide to give to your AI, so that it shows you the good growing in you, tells you when to stop and brings you back to the people you love.',
+  desc='A free guide to give to your AI, so that it shows you the good growing in you and brings you back to the people you love.',
   intro=['A temple is a structure in this world that is totally oriented towards God, and your life can be a temple too. AI can free your attention and your time, but we need to choose consciously what to give them to.',
-         'This guide is for your AI, so that it may help you do that. It will show you the good that is already growing in you, tell you when it would be good to stop for the day, and bring you back to the people and the things that you love.'],
+         'This guide is for your AI, so that it may help you do that. It will show you the good that is already growing in you, and bring you back to the people and the things that you love.'],
   alta_t='Open the guide', alta_p='Leave me your email and the guide opens right here. You’ll also join Esferas, the letter I write every Sunday. You can leave whenever you want.',
   boton='Open the guide', acepto='I accept the <a href="/en/privacy/">privacy policy</a> and to receive Esferas',
   m=('Please enter a valid email.', 'To open it, please accept the privacy policy.', 'Sending...', 'It could not be sent. Please try again in a moment.'),
