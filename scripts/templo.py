@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Genera /templo/ y /en/temple/: la guía para la IA que se abre al apuntarse a Esferas.
+"""Genera /en/temple/: la guía para la IA que se abre al apuntarse a Esferas.
+
+Solo en inglés (Antonio, 31-12-2026): se llega desde un vídeo en inglés y el vídeo de bienvenida está en inglés.
+/templo/ redirige allí. El texto español se conserva; para recuperarlo, añade 'es' a PUBLICADOS.
 
 El texto de la guía vive en datos/guia/ (es.md, en.md y las versiones breves). Tras cambiarlo:
     python3 scripts/templo.py
@@ -10,6 +13,7 @@ import html, pathlib, re, sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 SITIO = 'https://antoniodearcas.com'
+PUBLICADOS = ['en']
 VIDEO = {'es': '', 'en': ''}
 
 T = {
@@ -175,6 +179,8 @@ def pagina(lang, previa=False):
     ini, idi = cabecera.split('<span class="idiomas">')
     idi = idi.replace(vieja[0], t['url']).replace(vieja[1], t['otra'])
     cabecera = ini + '<span class="idiomas">' + idi
+    if len(PUBLICADOS) == 1:
+        cabecera = re.sub(r'<span class="idiomas">.*?</span>(?=</nav>)', '', cabecera, flags=re.S)
     pie = re.search(r'<footer.*?</footer>', modelo, re.S)[0]
     css_v = re.search(r'estilo\.css\?v=\d+', (RAIZ / 'index.html').read_text())[0]
     texto = (RAIZ / f'datos/guia/{lang}.md').read_text().strip()
@@ -185,7 +191,9 @@ def pagina(lang, previa=False):
     me = t['m']
     intro = '\n'.join(f'<p>{e(p, quote=False)}</p>' if isinstance(p, str) else
                       '<ul>' + ''.join(f'<li>{e(x, quote=False)}</li>' for x in p) + '</ul>' for p in t['intro'])
-    es, en = ('/templo/', '/en/temple/')
+    alternas = '' if len(PUBLICADOS) == 1 else ''.join(
+        f'<link rel="alternate" hreflang="{h}" href="{SITIO}{u}">\n' for h, u in
+        (('es', T['es']['url']), ('en', T['en']['url']), ('x-default', T['en']['url'])))
     copias = (f'<p class="copias"><button type="button" class="pastilla" data-copia="txt-guia" data-ok="{t["copiada"]}">{t["completa"]}</button>'
               f'<button type="button" class="pastilla clara" data-copia="txt-breve" data-ok="{t["copiada"]}">{t["breve"]}</button></p>\n<p class="cual">{t["cual"]}</p>')
     yt = VIDEO[lang]
@@ -207,10 +215,7 @@ def pagina(lang, previa=False):
 <meta property="og:locale" content="{t["locale"]}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{SITIO}{t["url"]}">
-<link rel="alternate" hreflang="es" href="{SITIO}{es}">
-<link rel="alternate" hreflang="en" href="{SITIO}{en}">
-<link rel="alternate" hreflang="x-default" href="{SITIO}{en}">
-<link rel="icon" href="/assets/favicon.png">
+{alternas}<link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="https://use.typekit.net/jjg8lnx.css">
 <link rel="stylesheet" href="/assets/{css_v}">
@@ -279,6 +284,24 @@ def pagina(lang, previa=False):
 '''
 
 
+def redirige(u):
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Teach your AI to help you build your temple · Antonio de Arcas</title>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="canonical" href="{SITIO}{u}">
+<script>location.replace("{u}"+location.search+location.hash);</script>
+<meta http-equiv="refresh" content="0; url={u}">
+</head>
+<body><p><a href="{u}">Open the guide</a></p></body>
+</html>
+'''
+
+
 if __name__ == '__main__':
     if '--previa' in sys.argv:
         dest = pathlib.Path(sys.argv[sys.argv.index('--previa') + 1])
@@ -288,5 +311,5 @@ if __name__ == '__main__':
         for l, t in T.items():
             p = RAIZ / t['url'].strip('/') / 'index.html'
             p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(pagina(l))
+            p.write_text(pagina(l) if l in PUBLICADOS else redirige(T[PUBLICADOS[0]]['url']))
             print(p.relative_to(RAIZ))
