@@ -23,7 +23,7 @@ T = {
   boton='Abrir la guía', acepto='Acepto la <a href="/privacidad/">política de privacidad</a> y recibir Esferas',
   m=('Escribe un email válido.', 'Para abrirla, acepta la política de privacidad.', 'Enviando...', 'No se ha podido enviar. Inténtalo de nuevo en un momento.'),
   gracias='Gracias por llegar hasta aquí', correo='Mira ahora tu correo, para ver si te ha llegado bien mi carta de bienvenida. Si no la ves, busca en spam o en promociones.',
-  leer='Leer la guía', comunidad='/comunidad/', unir='Unirme a la comunidad',
+  leer='Leer la guía', comunidad='/comunidad/', unir='Unirme a la comunidad', precio='La primera semana es gratis. Después son 30 $ al mes más IVA, que se cobran automáticamente, y puedes irte cuando quieras.',
   instruccion='Copia esta guía y pégala en tu IA para que ajuste sus instrucciones generales.', copiar='Copiar la guía', completa='Copiar la guía completa', breve='Copiar la versión breve', copiada='Copiada', cual='La completa es la mejor opción. La breve es para las instrucciones de ChatGPT y de otras IAs donde la completa no cabe: lleva lo esencial en menos de 1.500 caracteres, con menos ejemplos y sin las preguntas de «La primera vez».', donde_t='Cómo dársela a tu IA',
   donde=['Copia la guía y pégala como primer mensaje de una conversación. Tu IA te hará cinco preguntas, y con tus respuestas escribirá «Mi templo».',
          'Para que la tenga siempre presente, pega la guía y «Mi templo» en sus instrucciones personales, dentro de los ajustes. En Claude están en Ajustes, en las instrucciones de tu perfil.',
@@ -40,7 +40,7 @@ T = {
   boton='Open the guide', acepto='I accept the <a href="/en/privacy/">privacy policy</a> and to receive Esferas',
   m=('Please enter a valid email.', 'To open it, please accept the privacy policy.', 'Sending...', 'It could not be sent. Please try again in a moment.'),
   gracias='Thank you for coming this far', correo='Now check your email, to see if my welcome letter has reached you well. If you don’t see it, look in spam or promotions.',
-  leer='Read the guide', comunidad='/community/', unir='Join the community',
+  leer='Read the guide', comunidad='/community/', unir='Join the community', precio='The first week is free. After that it’s $30 a month plus VAT, charged automatically, and you can leave whenever you want.',
   instruccion='Copy this guide and paste it into your AI so that it adjusts its general instructions.', copiar='Copy the guide', completa='Copy the full guide', breve='Copy the short version', copiada='Copied', cual='The full guide is the best choice. The short one is for the instructions of ChatGPT and other AIs where the full one doesn’t fit: it holds the essentials in under 1,500 characters, with fewer examples and without the questions of “The first time”.', donde_t='How to give it to your AI',
   donde=['Copy the guide and paste it as the first message of a conversation. Your AI will ask you five questions, and with your answers it will write “My temple”.',
          'So that it always has it present, paste the guide and “My temple” into its personal instructions, inside the settings. In Claude they are in Settings, in the instructions of your profile.',
@@ -116,6 +116,7 @@ CSS = '''
 .guia dt{font-style:italic;font-size:21px;line-height:1.3;margin-bottom:4px}
 .guia dd{font-size:17px;line-height:1.6;color:var(--muted)}
 .copias{text-align:center;margin-top:44px}
+.pag-templo .precio{max-width:460px;margin:16px auto 0;font-size:17px;line-height:1.6;color:var(--muted);text-wrap:balance}
 .guia .cual{max-width:520px;margin:20px auto 0;text-align:center;font-size:17px;line-height:1.6;color:var(--muted);text-wrap:balance}
 .donde{max-width:680px;margin:56px auto 0}
 .donde h2{font-size:30px;text-align:center;margin-bottom:18px}
@@ -246,6 +247,7 @@ def pagina(lang, previa=False):
   {video}
   <p>{t["correo"]}</p>
   <p class="botones"><a class="pastilla" href="#guia">{t["leer"]}</a><a class="pastilla clara" href="{t["comunidad"]}">{t["unir"]}</a></p>
+  <p class="precio">{t["precio"]}</p>
 </div>
 <section class="guia" id="guia">
 <h2 class="titulo">{tit}</h2>
@@ -261,6 +263,7 @@ def pagina(lang, previa=False):
 <div class="cierre">
 <h2>{t["cierre_t"]}</h2>
 {"".join(f"<p>{x}</p>" for x in t["cierre"])}
+<p class="precio">{t["precio"]}</p>
 <p><a class="pastilla" href="{t["comunidad"]}">{t["unir"]}</a></p>
 </div>
 <textarea id="txt-guia" hidden readonly>{e(copia, quote=False)}</textarea>
