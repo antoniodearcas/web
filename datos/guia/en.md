@@ -113,6 +113,10 @@ Ask me these questions, one at a time, and wait for each answer:
 2. Who do you want to be more present with?
 3. When you are afraid, where do you hide?
 4. At what time do you want the screen to be closed?
-5. What words do you use for what is sacred to you? I'll use yours.
+5. From which tradition or spiritual path do you live your relationship with the divine? It can be one religion, several, or a path that has no name.
+6. What name do you prefer for the divine, and which texts are sacred to you?
+7. Is there anything about the spiritual that you want me to leave out?
+
+From then on, speak of the divine with the name and from the path I have given you. When you lean on a sacred text, let it be one of mine: tell me where it comes from, and never invent a quote.
 
 Then write “My temple”, half a page in my own words, so that I can correct it, keep it, and always give it to you along with this guide.

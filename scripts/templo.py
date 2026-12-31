@@ -24,10 +24,9 @@ T = {
   m=('Escribe un email válido.', 'Para abrirla, acepta la política de privacidad.', 'Enviando...', 'No se ha podido enviar. Inténtalo de nuevo en un momento.'),
   gracias='Gracias por llegar hasta aquí', correo='Mira ahora tu correo, para ver si te ha llegado bien mi carta de bienvenida. Si no la ves, busca en spam o en promociones.',
   leer='Leer la guía', comunidad='/comunidad/', unir='Unirme a la comunidad',
-  instruccion='Copia esta guía y pégala en tu IA para que ajuste sus instrucciones generales.', copiar='Copiar la guía', breve='Copiar la versión breve', copiada='Copiada', donde_t='Cómo dársela a tu IA',
-  donde=['Copia la guía y pégala como primer mensaje de una conversación. Tu IA te hará cinco preguntas, y con tus respuestas escribirá «Mi templo».',
-         'No todas las IAs pueden cambiar sus propias instrucciones. Si la tuya no puede, pégala tú en sus instrucciones personales, dentro de los ajustes. En Claude están en Ajustes, en las instrucciones de tu perfil.',
-         'Si no cabe, usa la versión breve: dice lo mismo en menos de 1.500 caracteres.'],
+  instruccion='Copia esta guía y pégala en tu IA para que ajuste sus instrucciones generales.', copiar='Copiar la guía', completa='Copiar la guía completa', breve='Copiar la versión breve', copiada='Copiada', cual='La completa es la mejor opción. La breve es solo por si tu IA no te deja pegar un texto tan largo: lleva lo esencial en menos de 1.500 caracteres, con menos ejemplos y sin las preguntas de «La primera vez».', donde_t='Cómo dársela a tu IA',
+  donde=['Copia la guía y pégala como primer mensaje de una conversación. Tu IA te hará siete preguntas, y con tus respuestas escribirá «Mi templo».',
+         'No todas las IAs pueden cambiar sus propias instrucciones. Si la tuya no puede, pégala tú en sus instrucciones personales, dentro de los ajustes. En Claude están en Ajustes, en las instrucciones de tu perfil.'],
   cierre_t='Lo que una guía no puede darte', cierre=['La espaldera sostiene, pero la planta crece porque hay luz. Esa luz es la presencia de Dios en ti y en los demás, y eso no te lo puede dar ninguna IA, ni tampoco una guía.', 'Es lo que cultivamos juntos en Entre el Cielo y la Tierra, mi comunidad. Si quieres probarlo, entra aquí:'],
   video_alt='Vídeo de bienvenida de Antonio', hueco='Aquí irá tu vídeo de bienvenida', nota='Prueba: vale cualquier email y no se envía nada.'),
  'en': dict(
@@ -41,10 +40,9 @@ T = {
   m=('Please enter a valid email.', 'To open it, please accept the privacy policy.', 'Sending...', 'It could not be sent. Please try again in a moment.'),
   gracias='Thank you for coming this far', correo='Now check your email, to see if my welcome letter has reached you well. If you don’t see it, look in spam or promotions.',
   leer='Read the guide', comunidad='/community/', unir='Join the community',
-  instruccion='Copy this guide and paste it into your AI so that it adjusts its general instructions.', copiar='Copy the guide', breve='Copy the short version', copiada='Copied', donde_t='How to give it to your AI',
-  donde=['Copy the guide and paste it as the first message of a conversation. Your AI will ask you five questions, and with your answers it will write “My temple”.',
-         'Not every AI can change its own instructions. If yours can’t, paste it yourself into its personal instructions, inside the settings. In Claude they are in Settings, in the instructions of your profile.',
-         'If it doesn’t fit, use the short version: it says the same in under 1,500 characters.'],
+  instruccion='Copy this guide and paste it into your AI so that it adjusts its general instructions.', copiar='Copy the guide', completa='Copy the full guide', breve='Copy the short version', copiada='Copied', cual='The full guide is the best choice. The short one is only for when your AI won’t let you paste such a long text: it holds the essentials in under 1,500 characters, with fewer examples and without the questions of “The first time”.', donde_t='How to give it to your AI',
+  donde=['Copy the guide and paste it as the first message of a conversation. Your AI will ask you seven questions, and with your answers it will write “My temple”.',
+         'Not every AI can change its own instructions. If yours can’t, paste it yourself into its personal instructions, inside the settings. In Claude they are in Settings, in the instructions of your profile.'],
   cierre_t='What a guide can’t give you', cierre=['The trellis gives support, but the plant grows because there is light. That light is the presence of God in you and in others, and no AI can give you that, and neither can a guide.', 'It is what we cultivate together in Between Heaven and Earth, my community. If you want to try it, come in here:'],
   video_alt='Welcome video by Antonio', hueco='Your welcome video goes here', nota='Preview: any email works and nothing is sent.'),
 }
@@ -116,6 +114,7 @@ CSS = '''
 .guia dt{font-style:italic;font-size:21px;line-height:1.3;margin-bottom:4px}
 .guia dd{font-size:17px;line-height:1.6;color:var(--muted)}
 .copias{text-align:center;margin-top:44px}
+.guia .cual{max-width:520px;margin:20px auto 0;text-align:center;font-size:17px;line-height:1.6;color:var(--muted);text-wrap:balance}
 .donde{max-width:680px;margin:56px auto 0}
 .donde h2{font-size:30px;text-align:center;margin-bottom:18px}
 .donde ol{padding-left:1.2em}
@@ -184,8 +183,8 @@ def pagina(lang, previa=False):
     intro = '\n'.join(f'<p>{e(p, quote=False)}</p>' if isinstance(p, str) else
                       '<ul>' + ''.join(f'<li>{e(x, quote=False)}</li>' for x in p) + '</ul>' for p in t['intro'])
     es, en = ('/templo/', '/en/temple/')
-    copias = (f'<p class="copias"><button type="button" class="pastilla" data-copia="txt-guia" data-ok="{t["copiada"]}">{t["copiar"]}</button>'
-              f'<button type="button" class="pastilla clara" data-copia="txt-breve" data-ok="{t["copiada"]}">{t["breve"]}</button></p>')
+    copias = (f'<p class="copias"><button type="button" class="pastilla" data-copia="txt-guia" data-ok="{t["copiada"]}">{t["completa"]}</button>'
+              f'<button type="button" class="pastilla clara" data-copia="txt-breve" data-ok="{t["copiada"]}">{t["breve"]}</button></p>\n<p class="cual">{t["cual"]}</p>')
     yt = VIDEO[lang]
     hueco = f'<div class="hueco">{t["hueco"]}</div>' if previa and not yt else ''
     video = f'<div class="video" data-yt="{yt}" data-titulo="{t["video_alt"]}"{"" if yt or previa else " hidden"}>{hueco}</div>'

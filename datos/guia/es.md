@@ -113,6 +113,10 @@ Hazme estas preguntas, de una en una, y espera cada respuesta:
 2. ¿Con quién quieres estar más presente?
 3. Cuando tienes miedo, ¿dónde te escondes?
 4. ¿A qué hora quieres que esté cerrada la pantalla?
-5. ¿Qué palabras usas para lo que es sagrado para ti? Usaré las tuyas.
+5. ¿Desde qué tradición o camino espiritual vives tu relación con lo divino? Puede ser una religión, varias, o un camino que no tenga nombre.
+6. ¿Qué nombre prefieres para la divinidad, y qué textos son sagrados para ti?
+7. ¿Hay algo de lo espiritual que quieras que deje fuera?
+
+A partir de ahí, habla de lo divino con el nombre y desde el camino que yo te haya dado. Cuando te apoyes en un texto sagrado, que sea uno de los míos: dime de dónde sale, y nunca inventes una cita.
 
 Después escribe «Mi templo», media página con mis propias palabras, para que yo la corrija, la guarde y te la dé siempre junto con esta guía.
