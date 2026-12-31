@@ -105,7 +105,8 @@ def dibujo():
 
 
 CSS = '''
-.pag-templo .alta-carta{margin-top:44px}
+.pag-templo .alta-carta{margin-top:44px;scroll-margin-top:84px}
+#saltar .pastilla{margin:20px 0 0}
 .espaldera{display:block;width:240px;height:auto;margin:22px auto 6px}
 .espaldera .reja{stroke:var(--soft);stroke-width:1.3;opacity:.6}
 .espaldera .tallo{stroke:var(--gold);stroke-width:2}
@@ -157,7 +158,7 @@ JS = r'''
   function abre(mover){
     var v=dentro.querySelector('.video');
     if(v.dataset.yt&&!v.firstElementChild){var i=document.createElement('iframe');i.src='https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?rel=0';i.title=v.dataset.titulo;i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;v.appendChild(i);}
-    alta.hidden=true;dentro.hidden=false;
+    alta.hidden=true;document.getElementById('saltar').hidden=true;dentro.hidden=false;
     if(mover){var g=dentro.querySelector('.bienvenida');g.scrollIntoView();g.querySelector('h2').focus({preventScroll:true});}
   }
   function guarda(){try{localStorage.setItem('guia-ia','1');}catch(e){}}
@@ -246,6 +247,7 @@ def pagina(lang, previa=False):
   {dibujo()}
   <h1>{t["titulo"]}</h1>
   <p class="subtitulo">{t["sub"]}</p>
+  <p id="saltar"><a class="pastilla" href="#alta">{t["boton"]}</a></p>
   </div>
   <div class="cuerpo">
 {intro}
