@@ -17,10 +17,8 @@ T = {
   url='/templo/', otra='/en/temple/', modelo='sobre/index.html', locale='es_ES', idioma='Español',
   titulo='Enseña a tu IA a ayudarte a construir tu templo', sub='Una guía para tu IA',
   desc='Una guía gratuita para dársela a tu IA: que te ayude a reconocer la virtud, a dejarlo a tiempo y a volver a las personas que quieres.',
-  intro=['He perdido muchas horas con la inteligencia artificial construyendo cosas que luego no he usado. Es increíblemente inteligente, pero la sabiduría la tenemos que poner nosotros.',
-         'Un templo es una estructura de este mundo orientada por entero hacia Dios. Tu vida también puede ser un templo. La IA puede hacer su parte del trabajo y liberar tu atención y tu tiempo para tocar el piano, rezar, llamar a tu madre o a un amigo, jugar con tu hijo, pasear con tu perro, y estar ahí de verdad.',
-         'Esas cosas no ocurren de forma espontánea. Cuando nuestro tiempo se libera, tenemos que escogerlas conscientemente. Si no, la IA y las redes sociales pueden convertirse en una distracción, en lugar de una herramienta que nos ayude a construir un templo.',
-         'Para eso es esta guía: para darle a tu IA las reglas con las que ayudarte a construir la vida que de verdad quieres vivir. Te ayudará a crecer en virtud, te dirá cuándo sería bueno dejarlo por hoy, y dirigirá tu mente de vuelta a la acción útil, y tu presencia de vuelta a las personas y a las cosas que quieres.'],
+  intro=['Un templo es una estructura de este mundo orientada por entero hacia Dios, y tu vida también puede ser un templo. La IA puede liberar tu atención y tu tiempo, pero somos nosotros quienes tenemos que escoger conscientemente a qué se los damos.',
+         'Esta guía es para tu IA. Te ayudará a crecer en virtud, te dirá cuándo sería bueno dejarlo por hoy, y dirigirá tu presencia de vuelta a las personas y a las cosas que quieres.'],
   alta_t='Abre la guía', alta_p='Déjame tu email y la guía se abre aquí mismo. Te unes también a Esferas, la carta que escribo cada domingo. Puedes irte cuando quieras.',
   boton='Abrir la guía', acepto='Acepto la <a href="/privacidad/">política de privacidad</a> y recibir Esferas',
   m=('Escribe un email válido.', 'Para abrirla, acepta la política de privacidad.', 'Enviando...', 'No se ha podido enviar. Inténtalo de nuevo en un momento.'),
@@ -36,10 +34,8 @@ T = {
   url='/en/temple/', otra='/templo/', modelo='en/about/index.html', locale='en_US', idioma='English',
   titulo='Teach your AI to help you build your temple', sub='A guide for your AI',
   desc='A free guide to give to your AI, so that it helps you recognize virtue, stop in time and go back to the people you love.',
-  intro=['I’ve lost so many hours with AI building things that I haven’t used. It is incredibly intelligent, but we’re the ones who need to bring wisdom into it.',
-         'A temple is a structure in this world that is totally oriented towards God. Your life can be a temple too. AI can do its part of the work to free your attention and your time for playing the piano, praying, calling your mother or a friend, playing with your child, walking your dog, and really being there.',
-         'Those things do not happen spontaneously. When our time is liberated, we need to choose them consciously. Otherwise, AI and social media can become a distraction instead of a tool to help us build a temple.',
-         'That is what this guide is for: giving your AI the rules to help you build the life that you actually want to live. It will help you grow in virtue, tell you when it would be good to stop for the day, and direct your mind back to useful action, and your presence back to the people and the things that you love.'],
+  intro=['A temple is a structure in this world that is totally oriented towards God, and your life can be a temple too. AI can free your attention and your time, but we need to choose consciously what to give them to.',
+         'This guide is for your AI. It will help you grow in virtue, tell you when it would be good to stop for the day, and direct your presence back to the people and the things that you love.'],
   alta_t='Open the guide', alta_p='Leave me your email and the guide opens right here. You’ll also join Esferas, the letter I write every Sunday. You can leave whenever you want.',
   boton='Open the guide', acepto='I accept the <a href="/en/privacy/">privacy policy</a> and to receive Esferas',
   m=('Please enter a valid email.', 'To open it, please accept the privacy policy.', 'Sending...', 'It could not be sent. Please try again in a moment.'),
@@ -100,7 +96,6 @@ def dibujo():
 
 CSS = '''
 .pag-templo .alta-carta{margin-top:44px;scroll-margin-top:84px}
-#saltar .pastilla{margin:20px 0 0}
 .espaldera{display:block;width:240px;height:auto;margin:22px auto 6px}
 .espaldera .reja{stroke:var(--soft);stroke-width:1.3;opacity:.6}
 .espaldera .tallo{stroke:var(--gold);stroke-width:2}
@@ -152,7 +147,7 @@ JS = r'''
   function abre(mover){
     var v=dentro.querySelector('.video');
     if(v.dataset.yt&&!v.firstElementChild){var i=document.createElement('iframe');i.src='https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?rel=0';i.title=v.dataset.titulo;i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;v.appendChild(i);}
-    alta.hidden=true;document.getElementById('saltar').hidden=true;dentro.hidden=false;
+    alta.hidden=true;dentro.hidden=false;
     if(mover){var g=dentro.querySelector('.bienvenida');g.scrollIntoView();g.querySelector('h2').focus({preventScroll:true});}
   }
   function guarda(){try{localStorage.setItem('guia-ia','1');}catch(e){}}
@@ -241,7 +236,6 @@ def pagina(lang, previa=False):
   {dibujo()}
   <h1>{t["titulo"]}</h1>
   <p class="subtitulo">{t["sub"]}</p>
-  <p id="saltar"><a class="pastilla" href="#alta">{t["boton"]}</a></p>
   </div>
   <div class="cuerpo">
 {intro}

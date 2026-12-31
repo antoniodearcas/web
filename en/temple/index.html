@@ -24,7 +24,6 @@
 <link rel="stylesheet" href="/assets/cartas.css?v=9">
 <style>
 .pag-templo .alta-carta{margin-top:44px;scroll-margin-top:84px}
-#saltar .pastilla{margin:20px 0 0}
 .espaldera{display:block;width:240px;height:auto;margin:22px auto 6px}
 .espaldera .reja{stroke:var(--soft);stroke-width:1.3;opacity:.6}
 .espaldera .tallo{stroke:var(--gold);stroke-width:2}
@@ -77,13 +76,10 @@
   <svg class="espaldera" viewBox="60 0 300 222" aria-hidden="true" fill="none" stroke-linecap="round"><g class="reja"><path d="M90 214V128"/><path d="M130 214V128"/><path d="M170 214V128"/><path d="M210 214V128"/><path d="M250 214V128"/><path d="M290 214V128"/><path d="M330 214V128"/><path d="M78 140H342"/><path d="M78 168H342"/><path d="M78 196H342"/></g><g class="tallo"><path d="M130 214C122 186 142 168 130 140C120 112 104 98 108 66"/><path d="M210 214C222 190 198 170 210 140C222 104 206 74 212 28"/><path d="M290 214C282 190 302 172 290 140C282 116 306 100 318 78"/></g><g class="hoja"><path transform="translate(126 186) rotate(-35)" d="M0 0C-9 -7 -8 -18 0 -25C8 -18 9 -7 0 0Z"/><path transform="translate(136 162) rotate(30)" d="M0 0C-9 -7 -8 -18 0 -25C8 -18 9 -7 0 0Z"/><path transform="translate(119 112) rotate(-30)" d="M0 0C-9 -7 -8 -18 0 -25C8 -18 9 -7 0 0Z"/><path transform="translate(108 88) rotate(35)" d="M0 0C-9 -7 -8 -18 0 -25C8 -18 9 -7 0 0Z"/><path transform="translate(108 64) rotate(-12)" d="M0 0C-9 -7 -8 -18 0 -25C8 -18 9 -7 0 0Z"/><path transform="translate(215 188) rotate(30)" d="M0 0C-9 -7 -8 -18 0 -25C8 -18 9 -7 0 0Z"/><path transform="translate(204 166) rotate(-35)" d="M0 0C-9 -7 -8 -18 0 -25C8 -18 9 -7 0 0Z"/><path transform="translate(214 112) rotate(30)" d="M0 0C-9 -7 -8 -18 0 -25C8 -18 9 -7 0 0Z"/><path transform="translate(211 82) rotate(-35)" d="M0 0C-9 -7 -8 -18 0 -25C8 -18 9 -7 0 0Z"/><path transform="translate(210 56) rotate(32)" d="M0 0C-9 -7 -8 -18 0 -25C8 -18 9 -7 0 0Z"/><path transform="translate(212 26) rotate(0)" d="M0 0C-9 -7 -8 -18 0 -25C8 -18 9 -7 0 0Z"/><path transform="translate(287 188) rotate(-30)" d="M0 0C-9 -7 -8 -18 0 -25C8 -18 9 -7 0 0Z"/><path transform="translate(295 164) rotate(35)" d="M0 0C-9 -7 -8 -18 0 -25C8 -18 9 -7 0 0Z"/><path transform="translate(290 126) rotate(-35)" d="M0 0C-9 -7 -8 -18 0 -25C8 -18 9 -7 0 0Z"/><path transform="translate(302 99) rotate(25)" d="M0 0C-9 -7 -8 -18 0 -25C8 -18 9 -7 0 0Z"/><path transform="translate(319 76) rotate(40)" d="M0 0C-9 -7 -8 -18 0 -25C8 -18 9 -7 0 0Z"/></g></svg>
   <h1>Teach your AI to help you build your temple</h1>
   <p class="subtitulo">A guide for your AI</p>
-  <p id="saltar"><a class="pastilla" href="#alta">Open the guide</a></p>
   </div>
   <div class="cuerpo">
-<p>I’ve lost so many hours with AI building things that I haven’t used. It is incredibly intelligent, but we’re the ones who need to bring wisdom into it.</p>
-<p>A temple is a structure in this world that is totally oriented towards God. Your life can be a temple too. AI can do its part of the work to free your attention and your time for playing the piano, praying, calling your mother or a friend, playing with your child, walking your dog, and really being there.</p>
-<p>Those things do not happen spontaneously. When our time is liberated, we need to choose them consciously. Otherwise, AI and social media can become a distraction instead of a tool to help us build a temple.</p>
-<p>That is what this guide is for: giving your AI the rules to help you build the life that you actually want to live. It will help you grow in virtue, tell you when it would be good to stop for the day, and direct your mind back to useful action, and your presence back to the people and the things that you love.</p>
+<p>A temple is a structure in this world that is totally oriented towards God, and your life can be a temple too. AI can free your attention and your time, but we need to choose consciously what to give them to.</p>
+<p>This guide is for your AI. It will help you grow in virtue, tell you when it would be good to stop for the day, and direct your presence back to the people and the things that you love.</p>
   </div>
 </article>
 <aside class="alta-carta" id="alta">
@@ -293,7 +289,7 @@ Then write “My temple”, half a page in my own words, so that I can correct i
   function abre(mover){
     var v=dentro.querySelector('.video');
     if(v.dataset.yt&&!v.firstElementChild){var i=document.createElement('iframe');i.src='https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?rel=0';i.title=v.dataset.titulo;i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;v.appendChild(i);}
-    alta.hidden=true;document.getElementById('saltar').hidden=true;dentro.hidden=false;
+    alta.hidden=true;dentro.hidden=false;
     if(mover){var g=dentro.querySelector('.bienvenida');g.scrollIntoView();g.querySelector('h2').focus({preventScroll:true});}
   }
   function guarda(){try{localStorage.setItem('guia-ia','1');}catch(e){}}
