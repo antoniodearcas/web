@@ -15,7 +15,7 @@ VIDEO = {'es': '', 'en': ''}
 T = {
  'es': dict(
   url='/templo/', otra='/en/temple/', modelo='sobre/index.html', locale='es_ES', idioma='Español',
-  titulo='Enseña a tu IA a ayudarte a construir tu templo', sub='Una guía para tu IA',
+  titulo='Enseña a tu IA a ayudarte a construir tu templo', sub='Una guía para tu IA', foto='Lirios blancos junto a un muro con alambres por los que trepa una parra',
   desc='Una guía gratuita para dársela a tu IA: que te muestre el bien que crece en ti y te traiga de vuelta a las personas que quieres.',
   intro=['Un templo es una estructura de este mundo orientada por entero hacia Dios, y tu vida también puede ser un templo. La IA puede liberar tu atención y tu tiempo, pero somos nosotros quienes tenemos que escoger conscientemente a qué se los damos.',
          'Esta guía es para tu IA, para que te ayude a hacerlo. Te mostrará el bien que ya está creciendo en ti, y te traerá de vuelta a las personas y a las cosas que quieres.'],
@@ -32,7 +32,7 @@ T = {
   video_alt='Vídeo de bienvenida de Antonio', hueco='Aquí irá tu vídeo de bienvenida', nota='Prueba: vale cualquier email y no se envía nada.'),
  'en': dict(
   url='/en/temple/', otra='/templo/', modelo='en/about/index.html', locale='en_US', idioma='English',
-  titulo='Teach your AI to help you build your temple', sub='A guide for your AI',
+  titulo='Teach your AI to help you build your temple', sub='A guide for your AI', foto='White lilies by a wall with wires where a vine is climbing',
   desc='A free guide to give to your AI, so that it shows you the good growing in you and brings you back to the people you love.',
   intro=['A temple is a structure in this world that is totally oriented towards God, and your life can be a temple too. AI can free your attention and your time, but we need to choose consciously what to give them to.',
          'This guide is for your AI, so that it may help you do that. It will show you the good that is already growing in you, and bring you back to the people and the things that you love.'],
@@ -80,26 +80,9 @@ def md(texto):
     return tit, sub, '\n'.join(out)
 
 
-def dibujo():
-    """La espaldera: una cuadrícula baja y tres plantas distintas que crecen por encima de ella."""
-    v = ''.join(f'<path d="M{x} 214V128"/>' for x in range(90, 331, 40))
-    h = ''.join(f'<path d="M78 {y}H342"/>' for y in (140, 168, 196))
-    tallos = ['M130 214C122 186 142 168 130 140C120 112 104 98 108 66',
-              'M210 214C222 190 198 170 210 140C222 104 206 74 212 28',
-              'M290 214C282 190 302 172 290 140C282 116 306 100 318 78']
-    hojas = [(126,186,-35),(136,162,30),(119,112,-30),(108,88,35),(108,64,-12),(215,188,30),(204,166,-35),(214,112,30),(211,82,-35),(210,56,32),(212,26,0),
-             (287,188,-30),(295,164,35),(290,126,-35),(302,99,25),(319,76,40)]
-    hoja = ''.join(f'<path transform="translate({x} {y}) rotate({r})" d="M0 0C-9 -7 -8 -18 0 -25C8 -18 9 -7 0 0Z"/>' for x, y, r in hojas)
-    return ('<svg class="espaldera" viewBox="60 0 300 222" aria-hidden="true" fill="none" stroke-linecap="round">'
-            f'<g class="reja">{v}{h}</g><g class="tallo">{"".join(f"<path d={chr(34)}{t}{chr(34)}/>" for t in tallos)}</g><g class="hoja">{hoja}</g></svg>')
-
-
 CSS = '''
 .pag-templo .alta-carta{margin-top:44px;scroll-margin-top:84px}
-.espaldera{display:block;width:240px;height:auto;margin:22px auto 6px}
-.espaldera .reja{stroke:var(--soft);stroke-width:1.3;opacity:.6}
-.espaldera .tallo{stroke:var(--gold);stroke-width:2}
-.espaldera .hoja{fill:var(--gold);opacity:.85}
+.pag-templo .lamina{margin-top:14px;margin-bottom:34px}
 .pag-templo .cabeza{text-align:center}
 .pag-templo .cabeza h1{width:auto;text-wrap:balance}
 .pag-templo [hidden]{display:none!important}
@@ -211,7 +194,7 @@ def pagina(lang, previa=False):
 <meta name="description" content="{t["desc"]}">
 <meta property="og:title" content="{t["titulo"]}">
 <meta property="og:description" content="{t["desc"]}">
-<meta property="og:image" content="{SITIO}/assets/foto.jpg">
+<meta property="og:image" content="{SITIO}/assets/lirios.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITIO}{t["url"]}">
 <meta property="og:site_name" content="Antonio de Arcas">
@@ -232,8 +215,8 @@ def pagina(lang, previa=False):
 {cabecera}
 <main class="carta-pag">
 <article>
+  <figure class="lamina"><img src="/assets/lirios.jpg" width="1600" height="900" alt="{t["foto"]}" fetchpriority="high"></figure>
   <div class="cabeza">
-  {dibujo()}
   <h1>{t["titulo"]}</h1>
   <p class="subtitulo">{t["sub"]}</p>
   </div>
