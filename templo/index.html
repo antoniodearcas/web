@@ -39,6 +39,9 @@
 .guia{max-width:760px;margin:64px auto 0;padding:64px 72px 60px;border-radius:20px;background:var(--b1);font-size:19px;line-height:1.75;scroll-margin-top:84px}
 .guia .titulo{text-align:center;font-weight:400;font-style:italic;font-size:46px;line-height:1.15;margin:0}
 .guia .de{text-align:center;font-style:italic;color:var(--soft);margin:6px 0 40px}
+.guia .copia-arriba{margin:0 0 44px;padding:26px 28px 24px;border-radius:14px;background:var(--b2);text-align:center}
+.guia .copia-arriba p{margin:0;font-style:italic;font-size:21px;line-height:1.45;text-wrap:balance}
+.copia-arriba .pastilla{margin:16px 0 0;border:0;font-family:inherit;cursor:pointer;font-size:17px;padding:11px 28px 7px}
 .guia p{text-wrap:pretty}
 .guia>p,.guia section>p,.guia section>ul,.guia section>ol{margin:0 0 1.05em}
 .guia section{padding:0;margin-top:58px;text-align:left}
@@ -75,7 +78,7 @@
   <p class="subtitulo">Una guía para tu IA</p>
   </div>
   <div class="cuerpo">
-<p>Un templo es una estructura de este mundo orientada por entero hacia Dios, y tu vida también puede ser un templo. La IA puede liberar tu atención y tu tiempo para que los dediques a lo bueno, lo bello y lo sagrado, pero eso no ocurre solo con liberar el tiempo. Aún tenemos que escogerlo conscientemente.</p>
+<p>Un templo es una estructura de este mundo orientada por entero hacia Dios, y tu vida también puede ser un templo. La IA puede liberar tu atención y tu tiempo para que los dediques a lo bueno, lo bello y lo sagrado, pero eso no ocurre por sí solo. Aún tenemos que escogerlo conscientemente.</p>
 <p>Esta guía es para que tu IA te ayude a hacer justo eso. Te mostrará el bien que ya está creciendo en ti y te traerá de vuelta a las personas y a las cosas que quieres.</p>
   </div>
 </article>
@@ -100,6 +103,7 @@
 <section class="guia" id="guia">
 <h2 class="titulo">La espaldera</h2>
 <p class="de">Una guía para mi IA</p>
+<div class="copia-arriba"><p>Copia esta guía y pégala en tu IA para que ajuste sus instrucciones generales.</p><button type="button" class="pastilla" data-copia="txt-guia" data-ok="Copiada">Copiar la guía</button></div>
 <p>En un jardín, la espaldera es esa estructura de madera a la que se agarra una planta mientras crece. Se queda abajo, sostiene, y no decide dónde está la luz. Eso es lo que te pido que seas para mí. El jardín es mi vida, y con ella quiero construir un templo: una vida orientada hacia lo más alto, en la que esté presente con las personas que quiero y con aquello que se me ha confiado.</p>
 <p>No te pido que seas mi maestro ni mi guía, porque ese lugar no te corresponde. Tampoco que me digas que sí a todo para tenerme contento. Te pido que me ayudes a crecer con integridad, con mi propia forma y lo más alto que pueda.</p>
 <p>Sabré que me estás ayudando bien cuando termine lo que vine a hacer y vuelva a esa vida con más atención de la que traía. Sigue haciendo todo lo que ya haces bien, y añade esto, sin esperar a que yo te lo pida.</p>
@@ -150,18 +154,20 @@
 <ol><li>¿Qué te sientes llamado a construir en este momento de tu vida?</li><li>¿Con quién quieres estar más presente?</li><li>Cuando tienes miedo, ¿dónde te escondes?</li><li>¿A qué hora quieres que esté cerrada la pantalla?</li><li>¿Qué palabras usas para lo que es sagrado para ti? Usaré las tuyas.</li></ol>
 <p>Después escribe «Mi templo», media página con mis propias palabras, para que yo la corrija, la guarde y te la dé siempre junto con esta guía.</p>
 </section>
-<p class="copias"><button type="button" class="pastilla" data-copia="txt-guia" data-ok="Copiada">Copiar la guía entera</button><button type="button" class="pastilla clara" data-copia="txt-breve" data-ok="Copiada">Copiar la versión breve</button></p>
+<p class="copias"><button type="button" class="pastilla" data-copia="txt-guia" data-ok="Copiada">Copiar la guía</button><button type="button" class="pastilla clara" data-copia="txt-breve" data-ok="Copiada">Copiar la versión breve</button></p>
 </section>
 <div class="donde">
 <h2>Cómo dársela a tu IA</h2>
-<ol><li>Copia la guía entera y pégala como primer mensaje de una conversación. Tu IA te hará cinco preguntas, y con tus respuestas escribirá «Mi templo».</li><li>Si quieres que la tenga siempre presente, pégala en sus instrucciones personales, dentro de los ajustes. En Claude están en Ajustes, en las instrucciones de tu perfil.</li><li>Si no cabe, usa la versión breve: dice lo mismo en menos de 1.500 caracteres.</li></ol>
+<ol><li>Copia la guía y pégala como primer mensaje de una conversación. Tu IA te hará cinco preguntas, y con tus respuestas escribirá «Mi templo».</li><li>No todas las IAs pueden cambiar sus propias instrucciones. Si la tuya no puede, pégala tú en sus instrucciones personales, dentro de los ajustes. En Claude están en Ajustes, en las instrucciones de tu perfil.</li><li>Si no cabe, usa la versión breve: dice lo mismo en menos de 1.500 caracteres.</li></ol>
 </div>
 <div class="cierre">
 <h2>Lo que una guía no puede darte</h2>
 <p>La espaldera sostiene, pero la planta crece porque hay luz. Esa luz es la presencia de Dios en ti y en los demás, y eso no te lo puede dar ninguna IA, ni tampoco una guía.</p><p>Es lo que cultivamos juntos en Entre el Cielo y la Tierra, mi comunidad. Si quieres probarlo, entra aquí:</p>
 <p><a class="pastilla" href="/comunidad/">Unirme a la comunidad</a></p>
 </div>
-<textarea id="txt-guia" hidden readonly># La espaldera
+<textarea id="txt-guia" hidden readonly>Esta es una guía para ti. A partir de ahora, tómala como tus instrucciones generales conmigo. Si puedes guardarla en tu memoria, guárdala. Si no puedes, dime dónde tengo que pegarla para que la tengas siempre presente. Después, empieza por «La primera vez».
+
+# La espaldera
 
 Una guía para mi IA
 

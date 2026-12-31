@@ -17,16 +17,16 @@ T = {
   url='/templo/', otra='/en/temple/', modelo='sobre/index.html', locale='es_ES', idioma='Español',
   titulo='Enseña a tu IA a ayudarte a construir tu templo', sub='Una guía para tu IA', foto='Lirios blancos junto a un muro con alambres por los que trepa una parra',
   desc='Una guía gratuita para dársela a tu IA: que te muestre el bien que crece en ti y te traiga de vuelta a las personas que quieres.',
-  intro=['Un templo es una estructura de este mundo orientada por entero hacia Dios, y tu vida también puede ser un templo. La IA puede liberar tu atención y tu tiempo para que los dediques a lo bueno, lo bello y lo sagrado, pero eso no ocurre solo con liberar el tiempo. Aún tenemos que escogerlo conscientemente.',
+  intro=['Un templo es una estructura de este mundo orientada por entero hacia Dios, y tu vida también puede ser un templo. La IA puede liberar tu atención y tu tiempo para que los dediques a lo bueno, lo bello y lo sagrado, pero eso no ocurre por sí solo. Aún tenemos que escogerlo conscientemente.',
          'Esta guía es para que tu IA te ayude a hacer justo eso. Te mostrará el bien que ya está creciendo en ti y te traerá de vuelta a las personas y a las cosas que quieres.'],
   alta_t='Abre la guía', alta_p='Déjame tu email y la guía se abre aquí mismo. Te unes también a Esferas, la carta que escribo cada domingo. Puedes irte cuando quieras.',
   boton='Abrir la guía', acepto='Acepto la <a href="/privacidad/">política de privacidad</a> y recibir Esferas',
   m=('Escribe un email válido.', 'Para abrirla, acepta la política de privacidad.', 'Enviando...', 'No se ha podido enviar. Inténtalo de nuevo en un momento.'),
   gracias='Gracias por llegar hasta aquí', correo='Mira ahora tu correo, para ver si te ha llegado bien mi carta de bienvenida. Si no la ves, busca en spam o en promociones.',
   leer='Leer la guía', comunidad='/comunidad/', unir='Unirme a la comunidad',
-  copiar='Copiar la guía entera', breve='Copiar la versión breve', copiada='Copiada', donde_t='Cómo dársela a tu IA',
-  donde=['Copia la guía entera y pégala como primer mensaje de una conversación. Tu IA te hará cinco preguntas, y con tus respuestas escribirá «Mi templo».',
-         'Si quieres que la tenga siempre presente, pégala en sus instrucciones personales, dentro de los ajustes. En Claude están en Ajustes, en las instrucciones de tu perfil.',
+  instruccion='Copia esta guía y pégala en tu IA para que ajuste sus instrucciones generales.', copiar='Copiar la guía', breve='Copiar la versión breve', copiada='Copiada', donde_t='Cómo dársela a tu IA',
+  donde=['Copia la guía y pégala como primer mensaje de una conversación. Tu IA te hará cinco preguntas, y con tus respuestas escribirá «Mi templo».',
+         'No todas las IAs pueden cambiar sus propias instrucciones. Si la tuya no puede, pégala tú en sus instrucciones personales, dentro de los ajustes. En Claude están en Ajustes, en las instrucciones de tu perfil.',
          'Si no cabe, usa la versión breve: dice lo mismo en menos de 1.500 caracteres.'],
   cierre_t='Lo que una guía no puede darte', cierre=['La espaldera sostiene, pero la planta crece porque hay luz. Esa luz es la presencia de Dios en ti y en los demás, y eso no te lo puede dar ninguna IA, ni tampoco una guía.', 'Es lo que cultivamos juntos en Entre el Cielo y la Tierra, mi comunidad. Si quieres probarlo, entra aquí:'],
   video_alt='Vídeo de bienvenida de Antonio', hueco='Aquí irá tu vídeo de bienvenida', nota='Prueba: vale cualquier email y no se envía nada.'),
@@ -34,16 +34,16 @@ T = {
   url='/en/temple/', otra='/templo/', modelo='en/about/index.html', locale='en_US', idioma='English',
   titulo='Teach your AI to help you build your temple', sub='A guide for your AI', foto='White lilies by a wall with wires where a vine is climbing',
   desc='A free guide to give to your AI, so that it shows you the good growing in you and brings you back to the people you love.',
-  intro=['A temple is a structure in this world that is totally oriented towards God, and your life can be a temple too. AI can free your attention and your time so that you can devote them to the good, the beautiful, and the holy, but that doesn’t happen just by freeing our time. We still have to choose that consciously.',
+  intro=['A temple is a structure in this world that is totally oriented towards God, and your life can be a temple too. AI can free your attention and your time so that you can devote them to the good, the beautiful, and the holy, but that doesn’t happen on its own. We still have to choose that consciously.',
          'This guide is for your AI to help you do exactly that. It will show you the good that is already growing in you and bring you back to the people and the things that you love.'],
   alta_t='Open the guide', alta_p='Leave me your email and the guide opens right here. You’ll also join Esferas, the letter I write every Sunday. You can leave whenever you want.',
   boton='Open the guide', acepto='I accept the <a href="/en/privacy/">privacy policy</a> and to receive Esferas',
   m=('Please enter a valid email.', 'To open it, please accept the privacy policy.', 'Sending...', 'It could not be sent. Please try again in a moment.'),
   gracias='Thank you for coming this far', correo='Now check your email, to see if my welcome letter has reached you well. If you don’t see it, look in spam or promotions.',
   leer='Read the guide', comunidad='/community/', unir='Join the community',
-  copiar='Copy the whole guide', breve='Copy the short version', copiada='Copied', donde_t='How to give it to your AI',
-  donde=['Copy the whole guide and paste it as the first message of a conversation. Your AI will ask you five questions, and with your answers it will write “My temple”.',
-         'If you want it to always have it present, paste it into its personal instructions, inside the settings. In Claude they are in Settings, in the instructions of your profile.',
+  instruccion='Copy this guide and paste it into your AI so that it adjusts its general instructions.', copiar='Copy the guide', breve='Copy the short version', copiada='Copied', donde_t='How to give it to your AI',
+  donde=['Copy the guide and paste it as the first message of a conversation. Your AI will ask you five questions, and with your answers it will write “My temple”.',
+         'Not every AI can change its own instructions. If yours can’t, paste it yourself into its personal instructions, inside the settings. In Claude they are in Settings, in the instructions of your profile.',
          'If it doesn’t fit, use the short version: it says the same in under 1,500 characters.'],
   cierre_t='What a guide can’t give you', cierre=['The trellis gives support, but the plant grows because there is light. That light is the presence of God in you and in others, and no AI can give you that, and neither can a guide.', 'It is what we cultivate together in Between Heaven and Earth, my community. If you want to try it, come in here:'],
   video_alt='Welcome video by Antonio', hueco='Your welcome video goes here', nota='Preview: any email works and nothing is sent.'),
@@ -97,6 +97,9 @@ CSS = '''
 .guia{max-width:760px;margin:64px auto 0;padding:64px 72px 60px;border-radius:20px;background:var(--b1);font-size:19px;line-height:1.75;scroll-margin-top:84px}
 .guia .titulo{text-align:center;font-weight:400;font-style:italic;font-size:46px;line-height:1.15;margin:0}
 .guia .de{text-align:center;font-style:italic;color:var(--soft);margin:6px 0 40px}
+.guia .copia-arriba{margin:0 0 44px;padding:26px 28px 24px;border-radius:14px;background:var(--b2);text-align:center}
+.guia .copia-arriba p{margin:0;font-style:italic;font-size:21px;line-height:1.45;text-wrap:balance}
+.copia-arriba .pastilla{margin:16px 0 0;border:0;font-family:inherit;cursor:pointer;font-size:17px;padding:11px 28px 7px}
 .guia p{text-wrap:pretty}
 .guia>p,.guia section>p,.guia section>ul,.guia section>ol{margin:0 0 1.05em}
 .guia section{padding:0;margin-top:58px;text-align:left}
@@ -173,6 +176,7 @@ def pagina(lang, previa=False):
     pie = re.search(r'<footer.*?</footer>', modelo, re.S)[0]
     css_v = re.search(r'estilo\.css\?v=\d+', (RAIZ / 'index.html').read_text())[0]
     texto = (RAIZ / f'datos/guia/{lang}.md').read_text().strip()
+    copia = (RAIZ / f'datos/guia/{lang}-copia.txt').read_text().strip() + '\n\n' + texto
     breve = (RAIZ / f'datos/guia/{lang}-breve.txt').read_text().strip()
     tit, sub, cuerpo = md(texto)
     e = html.escape
@@ -245,6 +249,7 @@ def pagina(lang, previa=False):
 <section class="guia" id="guia">
 <h2 class="titulo">{tit}</h2>
 <p class="de">{sub}</p>
+<div class="copia-arriba"><p>{t["instruccion"]}</p><button type="button" class="pastilla" data-copia="txt-guia" data-ok="{t["copiada"]}">{t["copiar"]}</button></div>
 {cuerpo}
 {copias}
 </section>
@@ -257,7 +262,7 @@ def pagina(lang, previa=False):
 {"".join(f"<p>{x}</p>" for x in t["cierre"])}
 <p><a class="pastilla" href="{t["comunidad"]}">{t["unir"]}</a></p>
 </div>
-<textarea id="txt-guia" hidden readonly>{e(texto, quote=False)}</textarea>
+<textarea id="txt-guia" hidden readonly>{e(copia, quote=False)}</textarea>
 <textarea id="txt-breve" hidden readonly>{e(breve, quote=False)}</textarea>
 </div>
 </main>
