@@ -23,12 +23,12 @@ T = {
   boton='Abrir la guía', acepto='Acepto la <a href="/privacidad/">política de privacidad</a> y recibir Esferas',
   m=('Escribe un email válido.', 'Para abrirla, acepta la política de privacidad.', 'Enviando...', 'No se ha podido enviar. Inténtalo de nuevo en un momento.'),
   gracias='Gracias por llegar hasta aquí', correo='Mira ahora tu correo, para ver si te ha llegado bien mi carta de bienvenida. Si no la ves, busca en spam o en promociones.',
-  leer='Leer la guía', comunidad='/comunidad/', unir='Unirme a la comunidad', precio='La primera semana es gratis. Después son 30 $ al mes más IVA, que se cobran automáticamente, y puedes irte cuando quieras.',
+  leer='Leer la guía', comunidad='/comunidad/', unir='Unirme a la comunidad', precio='La primera semana en la comunidad es gratis. Después son 30 $ al mes más IVA, que se cobran automáticamente, y puedes irte cuando quieras.',
   instruccion='Copia esta guía y pégala en tu IA para que ajuste sus instrucciones generales.', copiar='Copiar la guía', completa='Copiar la guía completa', breve='Copiar la versión breve', copiada='Copiada', cual='La completa es la mejor opción. La breve es para las instrucciones de ChatGPT y de otras IAs donde la completa no cabe: lleva lo esencial en menos de 1.500 caracteres, con menos ejemplos y sin las preguntas de «La primera vez».', donde_t='Cómo dársela a tu IA',
   donde=['Copia la guía y pégala como primer mensaje de una conversación. Tu IA te hará cinco preguntas, y con tus respuestas escribirá «Mi templo».',
          'Para que la tenga siempre presente, pega la guía y «Mi templo» en sus instrucciones personales, dentro de los ajustes. En Claude están en Ajustes, en las instrucciones de tu perfil.',
          'En ChatGPT la guía completa no cabe ahí. Pega la versión breve y, si queda sitio, «Mi templo». Si no caben, crea un proyecto y sube la guía y «Mi templo» como archivos: los tendrá presentes en las conversaciones de ese proyecto.'],
-  cierre_t='Lo que una espaldera no puede darte', cierre=['La espaldera sostiene, pero la planta crece porque hay luz, y la luz no es algo que una inteligencia artificial o una espaldera puedan darte. Viene de otro lugar: es la presencia de Dios en ti y en los demás.', 'Esa presencia es lo que cultivamos juntos en Entre el Cielo y la Tierra, mi comunidad. Si quieres probarlo, entra aquí:'],
+  cierre_t='Lo que una espaldera no puede darte', cierre=['La espaldera sostiene, pero la planta crece porque hay luz, y la luz no es algo que una inteligencia artificial o una espaldera puedan darte. Viene de otro lugar: es la presencia de Dios en ti y en los demás.', 'Esa presencia es lo que cultivamos juntos en Entre el Cielo y la Tierra, mi comunidad.', 'Si quieres probarlo, entra aquí:'],
   video_alt='Vídeo de bienvenida de Antonio', hueco='Aquí irá tu vídeo de bienvenida', nota='Prueba: vale cualquier email y no se envía nada.'),
  'en': dict(
   url='/en/temple/', otra='/templo/', modelo='en/about/index.html', locale='en_US', idioma='English',
@@ -40,12 +40,12 @@ T = {
   boton='Open the guide', acepto='I accept the <a href="/en/privacy/">privacy policy</a> and to receive Esferas',
   m=('Please enter a valid email.', 'To open it, please accept the privacy policy.', 'Sending...', 'It could not be sent. Please try again in a moment.'),
   gracias='Thank you for coming this far', correo='Now check your email, to see if my welcome letter has reached you well. If you don’t see it, look in spam or promotions.',
-  leer='Read the guide', comunidad='/community/', unir='Join the community', precio='The first week is free. After that it’s $30 a month plus VAT, charged automatically, and you can leave whenever you want.',
+  leer='Read the guide', comunidad='/community/', unir='Join the community', precio='The first week in the community is free. After that it’s $30 a month plus VAT, charged automatically, and you can leave whenever you want.',
   instruccion='Copy this guide and paste it into your AI so that it adjusts its general instructions.', copiar='Copy the guide', completa='Copy the full guide', breve='Copy the short version', copiada='Copied', cual='The full guide is the best choice. The short one is for the instructions of ChatGPT and other AIs where the full one doesn’t fit: it holds the essentials in under 1,500 characters, with fewer examples and without the questions of “The first time”.', donde_t='How to give it to your AI',
   donde=['Copy the guide and paste it as the first message of a conversation. Your AI will ask you five questions, and with your answers it will write “My temple”.',
          'So that it always has it present, paste the guide and “My temple” into its personal instructions, inside the settings. In Claude they are in Settings, in the instructions of your profile.',
          'In ChatGPT the full guide doesn’t fit there. Paste the short version and, if there is room, “My temple”. If they don’t fit, create a project and upload the guide and “My temple” as files: it will have them present in the conversations of that project.'],
-  cierre_t='What a trellis can’t give you', cierre=['The trellis gives support, but the plant grows because there is light, and light is not something that an artificial intelligence or a trellis can give you. It comes from another place: it is the presence of God in you and in others.', 'That presence is what we cultivate together in Between Heaven and Earth, my community. If you want to try it, come in here:'],
+  cierre_t='What a trellis can’t give you', cierre=['The trellis gives support, but the plant grows because there is light, and light is not something that an artificial intelligence or a trellis can give you. It comes from another place: it is the presence of God in you and in others.', 'That presence is what we cultivate together in Between Heaven and Earth, my community.', 'If you want to try it, come in here:'],
   video_alt='Welcome video by Antonio', hueco='Your welcome video goes here', nota='Preview: any email works and nothing is sent.'),
 }
 
@@ -262,8 +262,9 @@ def pagina(lang, previa=False):
 </div>
 <div class="cierre">
 <h2>{t["cierre_t"]}</h2>
-{"".join(f"<p>{x}</p>" for x in t["cierre"])}
+{"".join(f"<p>{x}</p>" for x in t["cierre"][:-1])}
 <p class="precio">{t["precio"]}</p>
+<p>{t["cierre"][-1]}</p>
 <p><a class="pastilla" href="{t["comunidad"]}">{t["unir"]}</a></p>
 </div>
 <textarea id="txt-guia" hidden readonly>{e(copia, quote=False)}</textarea>
