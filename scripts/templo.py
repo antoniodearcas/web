@@ -18,8 +18,12 @@ T = {
   titulo='Enseña a tu IA a ayudarte a construir tu templo', sub='Una guía para tu IA',
   desc='Una guía gratuita para dársela a tu IA: que te ayude a reconocer la virtud, a dejarlo a tiempo y a volver a las personas que quieres.',
   intro=['He perdido muchas horas con la inteligencia artificial construyendo cosas que luego no he usado. Es increíblemente inteligente, pero la sabiduría la tenemos que poner nosotros.',
-         'Un templo es una estructura de este mundo orientada por entero hacia Dios. Tu vida también puede ser un templo. La IA puede hacer su parte del trabajo para que tú puedas estar tocando el piano, llamando a tu madre o a un amigo, jugando con tu hijo o paseando con tu perro, y estar ahí de verdad.',
-         'Esta guía es para que se la des a tu IA, y que te ayude a construir ese templo. Le pide que reconozca contigo la virtud cuando aparece, que te diga cuándo sería bueno dejarlo por hoy, y que te devuelva a las personas y a las cosas que quieres.'],
+         'Un templo es una estructura de este mundo orientada por entero hacia Dios. Tu vida también puede ser un templo. La IA puede hacer su parte del trabajo y liberar tu atención y tu tiempo para:',
+         ['tocar el piano', 'rezar', 'llamar a tu madre o a un amigo', 'jugar con tu hijo', 'pasear con tu perro'],
+         'Y para estar ahí de verdad mientras lo haces.',
+         'Esas cosas no ocurren de forma espontánea. Cuando nuestro tiempo se libera, tenemos que escogerlas conscientemente. Si no, la IA y las redes sociales pueden convertirse en una distracción, en lugar de una herramienta que nos ayude a construir un templo.',
+         'Para eso es esta guía: para darle a tu IA las reglas con las que ayudarte a construir la vida que de verdad quieres vivir. Te ayudará a:',
+         ['crecer en virtud', 'saber cuándo sería bueno dejarlo por hoy', 'dirigir tu mente de vuelta a la acción útil', 'dirigir tu presencia de vuelta a las personas y a las cosas que quieres']],
   alta_t='Abre la guía', alta_p='Déjame tu email y la guía se abre aquí mismo. Te unes también a Esferas, la carta que escribo cada domingo. Puedes irte cuando quieras.',
   boton='Abrir la guía', acepto='Acepto la <a href="/privacidad/">política de privacidad</a> y recibir Esferas',
   m=('Escribe un email válido.', 'Para abrirla, acepta la política de privacidad.', 'Enviando...', 'No se ha podido enviar. Inténtalo de nuevo en un momento.'),
@@ -36,8 +40,12 @@ T = {
   titulo='Teach your AI to help you build your temple', sub='A guide for your AI',
   desc='A free guide to give to your AI, so that it helps you recognize virtue, stop in time and go back to the people you love.',
   intro=['I’ve lost so many hours with AI building things that I haven’t used. It is incredibly intelligent, but we’re the ones who need to bring wisdom into it.',
-         'A temple is a structure in this world that is totally oriented towards God. Your life can be a temple too. AI can do its part of the work, so that you can be playing the piano, calling your mother or a friend, playing with your child or walking your dog, and really be there.',
-         'This guide is for you to give to your AI, so that it helps you build that temple. It asks your AI to recognize virtue with you when it appears, to tell you when it would be good to stop for today, and to bring you back to the people and the things you love.'],
+         'A temple is a structure in this world that is totally oriented towards God. Your life can be a temple too. AI can do its part of the work to free your attention and your time for:',
+         ['playing the piano', 'praying', 'calling your mother or a friend', 'playing with your child', 'walking your dog'],
+         'And for really being there while you do it.',
+         'Those things do not happen spontaneously. When our time is liberated, we need to choose them consciously. Otherwise, AI and social media can become a distraction instead of a tool to help us build a temple.',
+         'That is what this guide is for: giving your AI the rules to help you build the life that you actually want to live. It will help you:',
+         ['grow in virtue', 'know when it would be good to stop for the day', 'direct your mind back to useful action', 'direct your presence back to the people and the things that you love']],
   alta_t='Open the guide', alta_p='Leave me your email and the guide opens right here. You’ll also join Esferas, the letter I write every Sunday. You can leave whenever you want.',
   boton='Open the guide', acepto='I accept the <a href="/en/privacy/">privacy policy</a> and to receive Esferas',
   m=('Please enter a valid email.', 'To open it, please accept the privacy policy.', 'Sending...', 'It could not be sent. Please try again in a moment.'),
@@ -136,7 +144,7 @@ CSS = '''
 .donde h2{font-size:30px;text-align:center;margin-bottom:18px}
 .donde ol{padding-left:1.2em}
 .donde li+li{margin-top:.6em}
-.donde li::marker{color:var(--gold)}
+.pag-templo .cuerpo li::marker,.donde li::marker{color:var(--gold)}
 .cierre{max-width:680px;margin:72px auto 56px;text-align:center}
 .cierre p{margin-top:14px;text-wrap:pretty}
 @media (max-width:820px){.guia{padding:40px 22px 38px;margin-top:48px;font-size:18px}.guia .titulo{font-size:37px}.guia h3{font-size:27px}.guia dl{grid-template-columns:minmax(0,1fr)}.guia blockquote{padding:17px 20px 14px}.bienvenida h2,.cierre h2{font-size:29px}}
@@ -196,6 +204,8 @@ def pagina(lang, previa=False):
     tit, sub, cuerpo = md(texto)
     e = html.escape
     me = t['m']
+    intro = '\n'.join(f'<p>{e(p, quote=False)}</p>' if isinstance(p, str) else
+                      '<ul>' + ''.join(f'<li>{e(x, quote=False)}</li>' for x in p) + '</ul>' for p in t['intro'])
     es, en = ('/templo/', '/en/temple/')
     copias = (f'<p class="copias"><button type="button" class="pastilla" data-copia="txt-guia" data-ok="{t["copiada"]}">{t["copiar"]}</button>'
               f'<button type="button" class="pastilla clara" data-copia="txt-breve" data-ok="{t["copiada"]}">{t["breve"]}</button></p>')
@@ -238,7 +248,7 @@ def pagina(lang, previa=False):
   <p class="subtitulo">{t["sub"]}</p>
   </div>
   <div class="cuerpo">
-{chr(10).join(f"<p>{e(p, quote=False)}</p>" for p in t["intro"])}
+{intro}
   </div>
 </article>
 <aside class="alta-carta" id="alta">
