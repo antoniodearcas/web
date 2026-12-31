@@ -6,43 +6,16 @@
 <meta name="robots" content="noindex">
 <title>Entre el Cielo y la Tierra · Antonio de Arcas</title>
 <link rel="icon" href="/assets/favicon.png">
+<!-- Lleva a la comunidad en Skool (desde el 31-12-2026; antes abría WhatsApp). Lo usan las descripciones de YouTube y la guía para la IA. -->
+<script>location.replace("https://www.skool.com/entre-el-cielo-y-la-tierra/about");</script>
+<meta http-equiv="refresh" content="0; url=https://www.skool.com/entre-el-cielo-y-la-tierra/about">
 <style>
 body{font-family:Georgia,serif;text-align:center;padding:4em 1.2em;color:#333;line-height:1.5}
 .boton{display:inline-block;margin:1.2em 0 .6em;padding:.8em 1.6em;border-radius:999px;background:#1f3a6b;color:#fff;text-decoration:none}
-.web{color:#1f3a6b;font-size:.9em}
 </style>
 </head>
 <body>
-<p>Abriendo WhatsApp…</p>
-<p><a class="boton" id="app" href="#">Abrir WhatsApp</a></p>
-<p><a class="web" id="web" href="#">¿No tienes la aplicación? Escríbeme desde WhatsApp Web</a></p>
-<script>
-(function () {
-  var tel = "34619344973";
-  var texto = encodeURIComponent("Hola Antonio, soy [tu nombre]. Vengo de YouTube y me gustaría unirme a la comunidad Entre el Cielo y la Tierra.");
-
-  var app = "whatsapp://send?phone=" + tel + "&text=" + texto;   // abre la aplicación directamente
-  var waMe = "https://wa.me/" + tel + "?text=" + texto;           // respaldo si no hay aplicación
-  var webWa = "https://web.whatsapp.com/send?phone=" + tel + "&text=" + texto;
-  var movil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-  document.getElementById("app").href = app;
-  document.getElementById("web").href = movil ? waMe : webWa;
-
-  var salio = false;
-  function fuera() { salio = true; }
-  document.addEventListener("visibilitychange", function () { if (document.hidden) fuera(); });
-  window.addEventListener("pagehide", fuera);
-  window.addEventListener("blur", fuera);
-
-  window.location.href = app;
-
-  // En el móvil, si a los 2,5 s seguimos aquí, no hay aplicación: vamos a wa.me.
-  // En el ordenador no se redirige solo, para no cerrar el aviso del navegador; quedan los botones.
-  if (movil) {
-    setTimeout(function () { if (!salio && !document.hidden) window.location.replace(waMe); }, 2500);
-  }
-})();
-</script>
+<p>Abriendo la comunidad…</p>
+<p><a class="boton" href="https://www.skool.com/entre-el-cielo-y-la-tierra/about">Entrar en la comunidad</a></p>
 </body>
 </html>
