@@ -14,7 +14,7 @@ import html, pathlib, re, sys
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 SITIO = 'https://antoniodearcas.com'
 PUBLICADOS = ['en']
-VIDEO = {'es': '', 'en': ''}
+VIDEO = {'es': '', 'en': 'FGAASdEJPw4'}
 
 T = {
  'es': dict(
