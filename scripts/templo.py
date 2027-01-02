@@ -88,7 +88,9 @@ CSS = '''
 .pag-templo .alta-carta{margin-top:44px;scroll-margin-top:84px}
 .pag-templo .lamina{margin-top:14px;margin-bottom:34px}
 .pag-templo .cabeza{text-align:center}
-.pag-templo .cabeza h1{width:auto;text-wrap:balance}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(/assets/cormorant-italic.woff2) format("woff2")}
+.pag-templo .cabeza h1{width:auto;text-wrap:balance;font-family:"Cormorant Garamond",adobe-caslon-pro,Georgia,serif;font-weight:500;font-size:60px;line-height:1.05;letter-spacing:0}
+@media (max-width:820px){.pag-templo .cabeza h1{font-size:min(44px,10.8vw)}}
 .pag-templo [hidden]{display:none!important}
 .bienvenida{max-width:680px;margin:44px auto 0;text-align:center;scroll-margin-top:90px}
 .bienvenida h2,.cierre h2,.donde h2{text-wrap:balance}
@@ -217,6 +219,7 @@ def pagina(lang, previa=False):
 <link rel="canonical" href="{SITIO}{t["url"]}">
 {alternas}<link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/jjg8lnx.css">
 <link rel="stylesheet" href="/assets/{css_v}">
 <link rel="stylesheet" href="/assets/cartas.css?v=9">
