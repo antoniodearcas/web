@@ -19,7 +19,7 @@ VIDEO = {'es': '', 'en': 'FGAASdEJPw4'}
 T = {
  'es': dict(
   url='/templo/', otra='/en/temple/', modelo='sobre/index.html', locale='es_ES', idioma='Español',
-  titulo='Enseña a tu IA a ayudarte a construir tu templo', sub='Una guía para tu IA', foto='Lirios blancos junto a un muro con alambres por los que trepa una parra',
+  titulo='Enseña a tu IA a ayudarte a construir tu templo', sub='Una guía para tu IA', foto='Siete flores distintas que crecen por encima de una espaldera baja',
   desc='Una guía gratuita para dársela a tu IA: que te muestre el bien que crece en ti y te traiga de vuelta a las personas que quieres.',
   intro=['Un templo es una estructura de este mundo orientada por entero hacia Dios, y tu vida también puede ser un templo. La IA puede liberar tu atención y tu tiempo para que los dediques a lo bueno, lo bello y lo sagrado, pero eso no ocurre por sí solo. Aún tenemos que escogerlo conscientemente.',
          'Esta guía es para que tu IA te ayude a hacer justo eso. Te mostrará el bien que ya está creciendo en ti y te traerá de vuelta a las personas y a las cosas que quieres.'],
@@ -36,7 +36,7 @@ T = {
   video_alt='Vídeo de bienvenida de Antonio', hueco='Aquí irá tu vídeo de bienvenida', nota='Prueba: vale cualquier email y no se envía nada.'),
  'en': dict(
   url='/en/temple/', otra='/templo/', modelo='en/about/index.html', locale='en_US', idioma='English',
-  titulo='Teach your AI to help you build your temple', sub='A guide for your AI', foto='White lilies by a wall with wires where a vine is climbing',
+  titulo='Teach your AI to help you build your temple', sub='A guide for your AI', foto='Seven different flowers growing up past a low trellis',
   desc='A free guide to give to your AI, so that it shows you the good growing in you and brings you back to the people you love.',
   intro=['A temple is a structure in this world that is totally oriented towards God, and your life can be a temple too. AI can free your attention and your time so that you can devote them to the good, the beautiful, and the holy, but that doesn’t happen on its own. We still have to choose that consciously.',
          'This guide is for your AI to help you do exactly that. It will show you the good that is already growing in you and bring you back to the people and the things that you love.'],
@@ -208,7 +208,7 @@ def pagina(lang, previa=False):
 <meta name="description" content="{t["desc"]}">
 <meta property="og:title" content="{t["titulo"]}">
 <meta property="og:description" content="{t["desc"]}">
-<meta property="og:image" content="{SITIO}/assets/lirios.jpg">
+<meta property="og:image" content="{SITIO}/assets/espaldera.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITIO}{t["url"]}">
 <meta property="og:site_name" content="Antonio de Arcas">
@@ -226,7 +226,7 @@ def pagina(lang, previa=False):
 {cabecera}
 <main class="carta-pag">
 <article>
-  <figure class="lamina"><img src="/assets/lirios.jpg" width="1600" height="900" alt="{t["foto"]}" fetchpriority="high"></figure>
+  <figure class="lamina"><img src="/assets/espaldera.jpg" width="1456" height="790" alt="{t["foto"]}" fetchpriority="high"></figure>
   <div class="cabeza">
   <h1>{t["titulo"]}</h1>
   <p class="subtitulo">{t["sub"]}</p>
